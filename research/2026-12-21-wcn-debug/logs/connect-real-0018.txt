@@ -1,0 +1,38 @@
+PW=$(cat /root/.wifi-pw); nmcli -w 40 device wifi connect Link 
+me password "$PW" ifname wlan0 2>&1; rc=$?; unset PW; rm -f /root/.wifi-pw; echo 
+ rc=$rc; sleep 2; echo ===LINK; iw dev wlan0 link 2>&1 | head -12; echo ===IP; i 
+p -4 addr show wlan0 | head -5; echo ===ROUTE; ip route | head -5; echo ===NM; n 
+mcli -t -f DEVICE,STATE,CONNECTION device status | grep wlan0; echo ===DMESG; ec 
+ho assert_count=$(dmesg | grep -cE "fw assert|wcn_assert"); echo reopen_count=$( 
+dmesg | grep[   72.287635] Disables boost it is 60 seconds after boot up
+ -c reopening); echo ===PING; ping -I wlan0 -c 2 -W 3 223.5.5.5 2>&1 
+
+[   73.003485] ieee80211 phy0: command 11 status: ARG_ERROR
+
+Device 'wlan0' successfully activated with 'f004f6a5-9b70-4f46-88c4-d3f5d5f5436b'.
+rc=0
+[   76.835192] ieee80211 phy0: timeout, some RX frames lost
+[   77.503189] ieee80211 phy0: timeout, some RX frames lost
+===LINK
+command failed: Operation not supported (-95)
+Connected to <ap-bssid-24g> (on wlan0)
+	SSID: <ssid>
+	freq: 2412.0
+===IP
+3: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    altname wlxa6073e00a226
+    inet <device-ip>/24 brd <lan-broadcast> scope global dynamic noprefixroute wlan0
+       valid_lft 117sec preferred_lft 117sec
+===ROUTE
+default via <gateway> dev wlan0 proto dhcp src <device-ip> metric 600 
+<lan-subnet> dev wlan0 proto kernel scope link src <device-ip> metric 600 
+===NM
+wlan0:connected:<ssid>
+===DMESG
+assert_count=0
+reopen_count=0
+===PING
+--- 223.5.5.5 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 41.686/43.686/45.687/2.000 ms
+root@ezpad-m10:~# 

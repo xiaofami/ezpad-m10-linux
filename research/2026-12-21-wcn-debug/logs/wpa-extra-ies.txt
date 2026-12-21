@@ -1,0 +1,206 @@
+wpa_cli -i wlan0 scan; sleep 2; journalctl -b --no-pager 2>/de 
+v/null | grep -A6 -E "nl80211: Scan extra IEs|nl80211: Scan SSID" | tail -40; ec 
+ho ===DMESG; dmesg | grep -E "fw assert|wcn_assert_interface" | tail -2; echo __ 
+EZPAD_DONE_711622__ $?
+
+OK
+[   82.043404] WCN SDIO: : wcn_assert_interface 0
+[   82.043476] WCN SDIO:  error: wcn_source_type:0
+[   82.043502] WCN SDIO:  error: fw assert:WCN Assert in cmd_tx.c line 3803, 0
+[   82.043529] WCN BASE error: Notify firmware error:WCN Assert in cmd_tx.c line 3803, 0
+[   82.043643] WCN SDIO: rx_irq_ns(82039954478 82039984978), tx_sch_ns(82028891478 82028914132).
+[   82.043675] WCN SDIO: Last xmit_lock: Enter task(sdiohal_rx_thre) caller: sdiohal_adma_pt_read, time=82039993209
+[   82.043716] WCN SDIO: Last xmit_lock: Leave task(sdiohal_rx_thre) caller: sdiohal_adma_pt_read, time=82040154670
+[   82.043747] WCN SDIO: SDIOHAL TX DEBUG POINT[21]:
+[   82.043769] WCN SDIO: [0]chn:3, time=19651828253, 0000000089c99e63, 0000000089c99e63, 1, 0
+[   82.043789] WCN SDIO: [1]chn:3, time=19655331599, 0000000089c99e63, 0000000089c99e63, 1, 0
+[   82.043820] WCN SDIO: [2]chn:3, time=19659253061, 0000000089c99e63, 0000000089c99e63, 1, 0
+[   82.043851] WCN SDIO: [3]chn:8, time=23494613943, 000000002b9eb626, 000000002b9eb626, 1, 0
+[   82.043881] WCN SDIO: [4]chn:3, time=23646912597, 0000000089c99e63, 0000000089c99e63, 1, 0
+[   82.043911] WCN SDIO: [5]chn:0, time=28397630593, 000000000086fa93, 000000000086fa93, 1, 1
+[   82.043941] WCN SDIO: [6]chn:8, time=30002556092, 000000002b9eb626, 000000002b9eb626, 1, 0
+[   82.043970] WCN SDIO: [7]chn:8, time=36054117319, 000000002b9eb626, 000000002b9eb626, 1, 0
+[   82.043999] WCN SDIO: [8]chn:0, time=38626280201, 000000000086fa93, 000000000086fa93, 1, 1
+[   82.044028] WCN SDIO: [9]chn:8, time=40001747085, 000000002b9eb626, 000000002b9eb626, 1, 0
+[   82.044058] WCN SDIO: [10]chn:0, time=48878089848, 000000000086fa93, 000000000086fa93, 1, 1
+[   82.044088] WCN SDIO: [11]chn:8, time=53008985153, 000000002b9eb626, 000000002b9eb626, 1, 0
+[   82.044118] WCN SDIO: [12]chn:0, time=59117908648, 000000000086fa93, 000000000086fa93, 1, 1
+[   82.044147] WCN SDIO: [13]chn:0, time=64237767529, 000000000086fa93, 000000000086fa93, 1, 1
+[   82.044176] WCN SDIO: [14]chn:8, time=68468654872, 000000002b9eb626, 000000002b9eb626, 1, 0
+[   82.044206] WCN SDIO: [15]chn:8, time=68482691334, 000000002b9eb626, 000000002b9eb626, 1, 0
+[   82.044235] WCN SDIO: [16]chn:0, time=69346262487, 000000000086fa93, 000000000086fa93, 1, 1
+[   82.044265] WCN SDIO: [17]chn:8, time=73003302023, 000000002b9eb626, 000000002b9eb626, 1, 0
+[   82.044294] WCN SDIO: [18]chn:0, time=74466259945, 000000000086fa93, 000000000086fa93, 1, 1
+[   82.044324] WCN SDIO: [19]chn:0, time=79598396710, 000000000086fa93, 000000000086fa93, 1, 1
+[   82.044354] WCN SDIO: [20]chn:8, time=82014599440, 000000002b9eb626, 000000002b9eb626, 1, 0
+[   82.044384] WCN SDIO: [21]chn:8, time=82028892055, 000000002b9eb626, 000000002b9eb626, 1, 0[LAST]
+[   82.044414] WCN SDIO: [22]chn:3, time=15344346179, 0000000089c99e63, 0000000089c99e63, 1, 0
+[   82.044444] WCN SDIO: [23]chn:3, time=15346677218, 0000000089c99e63, 0000000089c99e63, 1, 0
+[   82.044474] WCN SDIO: [24]chn:8, time=15372944833, 000000002b9eb626, 000000002b9eb626, 1, 0
+[   82.044503] WCN SDIO: [25]chn:8, time=15380759141, 000000002b9eb626, 000000002b9eb626, 1, 0
+[   82.044533] WCN SDIO: [26]chn:0, time=18146368293, 000000000086fa93, 000000000086fa93, 1, 1
+[   82.044567] WCN SDIO: [27]chn:8, time=19377240407, 000000002b9eb626, 000000002b9eb626, 1, 0
+[   82.044596] WCN SDIO: [28]chn:3, time=19643868484, 0000000089c99e63, 0000000089c99e63, 1, 0
+[   82.044625] WCN SDIO: [29]chn:3, time=19647874869, 0000000089c99e63, 0000000089c99e63, 1, 0
+[   82.044655] WCN SDIO: SDIOHAL RX DEBUG POINT[1]:
+[   82.044690] WCN SDIO: [0]chn:22, time=82032000170, 000000001367da4f, 000000001367da4f, 1, 0
+[   82.044706] WCN SDIO: [1]chn:14, time=82040163516, 00000000c1d689e4, 00000000c1d689e4, 1, 0[LAST]
+[   82.044736] WCN SDIO: [2]chn:15, time=75695062290, 00000000e483c9f1, 00000000e483c9f1, 1, 0
+[   82.044766] WCN SDIO: [3]chn:15, time=75846880482, 000000004508deef, 000000004508deef, 1, 0
+[   82.044796] WCN SDIO: [4]chn:15, time=76009058328, 000000005d897803, 000000005d897803, 1, 0
+[   82.044825] WCN SDIO: [5]chn:15, time=76013055675, 000000003a888d41, 000000003a888d41, 1, 0
+[   82.044854] WCN SDIO: [6]chn:15, time=76212937674, 00000000c634f59c, 00000000c634f59c, 1, 0
+[   82.044883] WCN SDIO: [7]chn:15, time=76213533405, 000000002e5d76b7, 000000002e5d76b7, 1, 0
+[   82.044913] WCN SDIO: [8]chn:15, time=76398269174, 000000005736499b, 000000005736499b, 1, 0
+[   82.044943] WCN SDIO: [9]chn:15, time=76408219597, 00000000c630af2b, 00000000c630af2b, 1, 0
+[   82.044973] WCN SDIO: [10]chn:15, time=76497962520, 00000000ad80b403, 00000000ad80b403, 1, 0
+[   82.045002] WCN SDIO: [11]chn:15, time=76603724097, 0000000018746ac6, 0000000018746ac6, 1, 0
+[   82.045032] WCN SDIO: [12]chn:15, time=76612432674, 0000000053e160ea, 0000000053e160ea, 1, 0
+[   82.045062] WCN SDIO: [13]chn:15, time=76742234751, 00000000bafb884e, 00000000bafb884e, 1, 0
+[   82.045092] WCN SDIO: [14]chn:15, time=76748331251, 0000000059c2331b, 0000000059c2331b, 1, 0
+[   82.045122] WCN SDIO: [15]chn:15, time=76803337212, 00000000636fd869, 00000000636fd869, 1, 0
+[   82.045151] WCN SDIO: [16]chn:15, time=76816623405, 000000007919c402, 000000007919c402, 1, 0
+[   82.045181] WCN SDIO: [17]chn:15, time=76817179097, 000000006c0f5b3c, 000000006c0f5b3c, 1, 0
+[   82.045211] WCN SDIO: [18]chn:22, time=76817192905, 00000000b1bc26c9, 00000000b1bc26c9, 1, 0
+[   82.045241] WCN SDIO: [19]chn:15, time=77790385558, 0000000028ee233a, 0000000028ee233a, 1, 0
+[   82.045270] WCN SDIO: [20]chn:15, time=79042306288, 0000000073c0e4b5, 0000000073c0e4b5, 1, 0
+[   82.045300] WCN SDIO: [21]chn:15, time=79371704595, 000000006feab3ca, 000000006feab3ca, 1, 0
+[   82.045332] WCN SDIO: [22]chn:12, time=79600601018, 000000007c863c0a, 000000007c863c0a, 1, 0
+[   82.045362] WCN SDIO: [23]chn:15, time=79600961095, 00000000e63c0f55, 00000000e63c0f55, 1, 0
+[   82.045392] WCN SDIO: [24]chn:15, time=80640285633, 00000000bb4479a1, 00000000bb4479a1, 1, 0
+[   82.045421] WCN SDIO: [25]chn:15, time=81606051517, 000000007732ad9d, 000000007732ad9d, 1, 0
+[   82.045451] WCN SDIO: [26]chn:15, time=81932796247, 000000006b384a1c, 000000006b384a1c, 1, 0
+[   82.045480] WCN SDIO: [27]chn:15, time=82028457093, 00000000a36ed2fc, 00000000a36ed2fc, 1, 0
+[   82.045509] WCN SDIO: [28]chn:22, time=82028567286, 00000000c8475b0b, 00000000c8475b0b, 1, 0
+[   82.045539] WCN SDIO: [29]chn:15, time=82031604478, 0000000076f174ab, 0000000076f174ab, 1, 0
+[   82.045570] WCN BASE: stop_loopcheck
+[   82.045612] WCN BASE: log:61360 left in ringbuf not read
+[   82.045637] WCN SDIO: : wcn_dump_process dumpmem begin
+[   82.045661] WCN SDIO: carddump flag set[1]
+[   82.045687] WCN SDIO: disable rx int for dump
+[   82.045711] WCN SDIO: sdiohal_rx_thre sdiohal_set_carddump_status rx_irq_ns(82039954478 82039984978), tx_sch_ns(82028891478 82028914132).
+[   82.045746] WCN SDIO: sdio dump_aon_reg entry
+[   82.045833] WCN SDIO: pmu sdio status:[0x140]:0x6b
+[   82.045915] WCN SDIO: pmu sdio status:[0x141]:0x3c
+[   82.046011] WCN SDIO: pmu sdio status:[0x142]:0xe1
+[   82.046125] WCN SDIO: pmu sdio status:[0x143]:0x16
+[   82.046202] WCN SDIO: pmu sdio status:[0x144]:0x0
+[   82.046285] WCN SDIO: pmu sdio status:[0x145]:0x0
+[   82.046383] WCN SDIO: pmu sdio status:[0x146]:0x0
+[   82.046461] WCN SDIO: pmu sdio status:[0x147]:0x0
+[   82.046545] WCN SDIO: pmu sdio status:[0x148]:0x60
+[   82.046624] WCN SDIO: pmu sdio status:[0x149]:0x0
+[   82.046696] WCN SDIO: pmu sdio status:[0x14a]:0x0
+[   82.046778] WCN SDIO: pmu sdio status:[0x14b]:0x0
+[   82.046877] WCN SDIO: pmu sdio status:[0x14c]:0x0
+[   82.046961] WCN SDIO: pmu sdio status:[0x14d]:0x0
+[   82.047048] WCN SDIO: pmu sdio status:[0x14e]:0x0
+[   82.047136] WCN SDIO: pmu sdio status:[0x14f]:0x0
+[   82.047457] WCN SDIO: cm4d haddr 0:[0x144]:0x14
+[   82.047549] WCN SDIO: cm4d haddr 0:[0x145]:0xc7
+[   82.047653] WCN SDIO: cm4d haddr 0:[0x146]:0x23
+[   82.047737] WCN SDIO: cm4d haddr 0:[0x147]:0x0
+[   82.048039] WCN SDIO: cm4i haddr 1:[0x144]:0x20
+[   82.048130] WCN SDIO: cm4i haddr 1:[0x145]:0x49
+[   82.048222] WCN SDIO: cm4i haddr 1:[0x146]:0x10
+[   82.048310] WCN SDIO: cm4i haddr 1:[0x147]:0x0
+[   82.048618] WCN SDIO: cm4s haddr 2:[0x144]:0x7c
+[   82.048710] WCN SDIO: cm4s haddr 2:[0x145]:0x6
+[   82.048787] WCN SDIO: cm4s haddr 2:[0x146]:0x14
+[   82.048881] WCN SDIO: cm4s haddr 2:[0x147]:0x40
+[   82.049179] WCN SDIO: dmaw haddr 3:[0x144]:0x0
+[   82.049274] WCN SDIO: dmaw haddr 3:[0x145]:0x0
+[   82.049351] WCN SDIO: dmaw haddr 3:[0x146]:0x0
+[   82.049475] WCN SDIO: dmaw haddr 3:[0x147]:0x0
+[   82.049762] WCN SDIO: dmar haddr 4:[0x144]:0x0
+[   82.049857] WCN SDIO: dmar haddr 4:[0x145]:0x0
+[   82.049935] WCN SDIO: dmar haddr 4:[0x146]:0x0
+[   82.050036] WCN SDIO: dmar haddr 4:[0x147]:0x0
+[   82.050328] WCN SDIO: aon_to_ahb haddr 5:[0x144]:0x0
+[   82.050424] WCN SDIO: aon_to_ahb haddr 5:[0x145]:0x0
+[   82.050507] WCN SDIO: aon_to_ahb haddr 5:[0x146]:0x0
+[   82.050605] WCN SDIO: aon_to_ahb haddr 5:[0x147]:0x0
+[   82.050900] WCN SDIO: axi_to_ahb haddr 6:[0x144]:0x0
+[   82.050993] WCN SDIO: axi_to_ahb haddr 6:[0x145]:0x0
+[   82.051075] WCN SDIO: axi_to_ahb haddr 6:[0x146]:0x0
+[   82.051203] WCN SDIO: axi_to_ahb haddr 6:[0x147]:0x0
+[   82.051545] WCN SDIO: hready_status haddr 7:[0x144]:0xff
+[   82.051637] WCN SDIO: hready_status haddr 7:[0x145]:0xff
+[   82.051733] WCN SDIO: hready_status haddr 7:[0x146]:0xfb
+[   82.051823] WCN SDIO: hready_status haddr 7:[0x147]:0x30
+[   82.076501] WCN SDIO AON_TB00000000: 00 aa 6b 3c e1 00 00 00 00 00 60 07 00 60 00 60
+[   82.076563] WCN SDIO AON_TB00000010: 07 c0 0b c0 c0 00 00 01 01 00 01 c0 c0 01 aa aa
+[   82.076591] WCN SDIO AON_TB00000020: aa aa 29 00 c0 03 12 5c 2e 02 00 40 80 ff e5 70
+[   82.076618] WCN SDIO AON_TB00000030: ad 3f 05 18 0e ac 02 1d 04 ab 25 16 60 0f 0c 76
+[   82.076645] WCN SDIO AON_TB00000040: 48 d5 0c fa b0 c1 1f 42 13 20 0c 00 68 01 00 00
+[   82.076671] WCN SDIO AON_TB00000050: 00 00 00 00 58 00 00 00 00 00 00 00 00 00 00 00
+[   82.076697] WCN SDIO AON_TB00000060: 00 10 a0 40 0a 7c 00 c0 01 e7 00 f0 c5 43 00 e0
+[   82.076721] WCN SDIO AON_TB00000070: 03 00 00 00 00 3c 00 00 00 10 3e 45 c2 80 b9 6d
+[   82.076746] WCN SDIO AON_TB00000080: db 16 82 04 91 21 40 03 aa 21 c0 dd 06 82 84 67
+[   82.076770] WCN SDIO AON_TB00000090: 81 ff 00 04 c0 7f 48 00 37 2c 00 f1 77 fb a6 6a
+[   82.076796] WCN SDIO AON_TB000000a0: 23 00 f2 2f 00 fc c3 39 03 00 00 00 03 ff ff 0e
+[   82.076821] WCN SDIO AON_TB000000b0: 5d fb ff 77 e8 da 1d fc c1 e5 ff ff 0f 00 00 00
+[   82.076845] WCN SDIO AON_TB000000c0: 00 00 fe 03 00 00 00 00 00 00 00 00 00 00 00 00
+[   82.076870] WCN SDIO AON_TB000000d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[   82.076894] WCN SDIO AON_TB000000e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[   82.076918] WCN SDIO AON_TB000000f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[   82.096824] WCN BTWF SUBSYS00000000: f7 ff fd b9 ff 1f 14 7c 00 7c ef 9f 00 7d e0 14
+[   82.096864] WCN BTWF SUBSYS00000010: c7 23 00 20 49 10 00 7c 06 14 40 00 00 00 00 00
+[   82.096883] WCN BTWF SUBSYS00000020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[   82.096901] WCN BTWF SUBSYS00000030: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[   82.096920] WCN BTWF SUBSYS00000040: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[   82.096938] WCN BTWF SUBSYS00000050: 00 00 00 0c 00 02 ff ff 00 00 00 12 08 80 0b f7
+[   82.096956] WCN BTWF SUBSYS00000060: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+[   82.096972] WCN BTWF SUBSYS00000070: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+[   82.096988] WCN BTWF SUBSYS00000080: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+[   82.097004] WCN BTWF SUBSYS00000090: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+[   82.097019] WCN BTWF SUBSYS000000a0: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+[   82.097035] WCN BTWF SUBSYS000000b0: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+[   82.097051] WCN BTWF SUBSYS000000c0: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+[   82.097067] WCN BTWF SUBSYS000000d0: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+[   82.097083] WCN BTWF SUBSYS000000e0: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+[   82.097099] WCN BTWF SUBSYS000000f0: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+[   82.097115] WCN SDIO: val:0x3c
+[   82.097237] WCN SDIO: after reset hready status:[0x144]:0xff
+[   82.097291] WCN SDIO: after reset hready status:[0x145]:0xff
+[   82.097361] WCN SDIO: after reset hready status:[0x146]:0xfb
+[   82.097428] WCN SDIO: after reset hready status:[0x147]:0x30
+[   82.097447] WCN SDIO: sdio dump_aon_reg end
+[   82.097447] 
+[   82.097463] WCN SDIO: : wcn_dump_process dumpmem end
+Nov 21 07:04:31 ezpad-m10 wpa_supplicant[1145]: nl80211: Scan SSID
+Nov 21 07:04:31 ezpad-m10 wpa_supplicant[1145]: Scan requested (ret=0) - scan timeout 30 seconds
+Nov 21 07:04:31 ezpad-m10 wpa_supplicant[1145]: dbus: flush_object_timeout_handler: Timeout - sending changed properties of object /fi/w1/wpa_supplicant1/Interfaces/0
+Nov 21 07:04:31 ezpad-m10 wpa_supplicant[1145]: nl80211: Event message available
+Nov 21 07:04:31 ezpad-m10 wpa_supplicant[1145]: nl80211: Drv Event 33 (NL80211_CMD_TRIGGER_SCAN) received for wlan0
+Nov 21 07:04:31 ezpad-m10 wpa_supplicant[1145]: wlan0: nl80211: Scan trigger
+Nov 21 07:04:31 ezpad-m10 wpa_supplicant[1145]: wlan0: Event SCAN_STARTED (47) received
+--
+Nov 21 07:04:44 ezpad-m10 wpa_supplicant[1145]: nl80211: Scan SSID
+Nov 21 07:04:44 ezpad-m10 wpa_supplicant[1145]: Scan requested (ret=0) - scan timeout 30 seconds
+Nov 21 07:04:44 ezpad-m10 wpa_supplicant[1145]: dbus: flush_object_timeout_handler: Timeout - sending changed properties of object /fi/w1/wpa_supplicant1/Interfaces/0
+Nov 21 07:04:44 ezpad-m10 wpa_supplicant[1145]: nl80211: Event message available
+Nov 21 07:04:44 ezpad-m10 wpa_supplicant[1145]: nl80211: Drv Event 33 (NL80211_CMD_TRIGGER_SCAN) received for wlan0
+Nov 21 07:04:44 ezpad-m10 wpa_supplicant[1145]: wlan0: nl80211: Scan trigger
+Nov 21 07:04:44 ezpad-m10 wpa_supplicant[1145]: wlan0: Event SCAN_STARTED (47) received
+--
+Nov 21 07:05:04 ezpad-m10 wpa_supplicant[1145]: nl80211: Scan SSID
+Nov 21 07:05:04 ezpad-m10 wpa_supplicant[1145]: Scan requested (ret=0) - scan timeout 30 seconds
+Nov 21 07:05:04 ezpad-m10 wpa_supplicant[1145]: dbus: flush_object_timeout_handler: Timeout - sending changed properties of object /fi/w1/wpa_supplicant1/Interfaces/0
+Nov 21 07:05:04 ezpad-m10 wpa_supplicant[1145]: nl80211: Event message available
+Nov 21 07:05:04 ezpad-m10 wpa_supplicant[1145]: nl80211: Drv Event 33 (NL80211_CMD_TRIGGER_SCAN) received for wlan0
+Nov 21 07:05:04 ezpad-m10 wpa_supplicant[1145]: wlan0: nl80211: Scan trigger
+Nov 21 07:05:04 ezpad-m10 wpa_supplicant[1145]: wlan0: Event SCAN_STARTED (47) received
+--
+Nov 21 07:05:13 ezpad-m10 wpa_supplicant[1145]: nl80211: Scan SSID
+Nov 21 07:05:13 ezpad-m10 wpa_supplicant[1145]: nl80211: Scan extra IEs - hexdump(len=24): 7f 0b 00 00 0a 02 00 40 40 00 00 01 20 72 00 dd 07 50 6f 9a 16 03 01 03
+Nov 21 07:05:13 ezpad-m10 NetworkManager[1144]: <info>  [1795244713.8658] device (wlan0): supplicant interface state: disconnected -> scanning
+Nov 21 07:05:13 ezpad-m10 wpa_supplicant[1145]: Scan requested (ret=0) - scan timeout 30 seconds
+Nov 21 07:05:13 ezpad-m10 wpa_supplicant[1145]: dbus: flush_object_timeout_handler: Timeout - sending changed properties of object /fi/w1/wpa_supplicant1/Interfaces/0
+Nov 21 07:05:13 ezpad-m10 wpa_supplicant[1145]: nl80211: Event message available
+Nov 21 07:05:13 ezpad-m10 wpa_supplicant[1145]: nl80211: Drv Event 33 (NL80211_CMD_TRIGGER_SCAN) received for wlan0
+Nov 21 07:05:13 ezpad-m10 wpa_supplicant[1145]: wlan0: nl80211: Scan trigger
+===DMESG
+[   82.043404] WCN SDIO: : wcn_assert_interface 0
+[   82.043502] WCN SDIO:  error: fw assert:WCN Assert in cmd_tx.c line 3803, 0
+root@ezpad-m10:~# 

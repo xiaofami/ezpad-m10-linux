@@ -1,0 +1,14 @@
+===EDT===
+===I2CGET===
+0x14: Error: Read failed
+0x38: Error: Read failed
+0x40: Error: Read failed
+0x48: Error: Read failed
+0x5d: Error: Read failed
+===GPIO===
+ gpio-50  (                    |reset               ) out hi ACTIVE LOW
+===DRV===
+total 0
+--w------- 1 root root 4096 Nov 20 19:18 bind
+--w------- 1 root root 4096 Nov 20 19:17 uevent
+--w------- 1 root root 4096 Nov 20 19:18 unbind

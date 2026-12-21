@@ -1,0 +1,87 @@
+===MOD===
+panfrost              102400  3
+gpu_sched              40960  1 panfrost
+drm_shmem_helper       32768  1 panfrost
+===XORG===
+91:[    15.377] (WW) VGA arbiter: cannot open kernel arbiter, no multi-card support
+92:[    15.377] (II) modeset(0): Creating default Display subsection in Screen section
+94:[    15.377] (==) modeset(0): Depth 24, (==) framebuffer bpp 32
+95:[    15.377] (==) modeset(0): RGB weight 888
+96:[    15.377] (==) modeset(0): Default visual is TrueColor
+97:[    15.377] (II) Loading sub module "glamoregl"
+98:[    15.377] (II) LoadModule: "glamoregl"
+99:[    15.377] (II) Loading /usr/lib/xorg/modules/libglamoregl.so
+100:[    15.399] (II) Module glamoregl: vendor="X.Org Foundation"
+103:[    16.919] (II) modeset(0): glamor X acceleration enabled on Mali-G52 r1 MC2 (Panfrost)
+104:[    16.919] (II) modeset(0): glamor initialized
+105:[    16.919] (==) modeset(0): VariableRefresh: disabled
+106:[    16.919] (==) modeset(0): AsyncFlipSecondaries: disabled
+107:[    16.919] (II) modeset(0): Output DSI-1 has no monitor section
+108:[    16.919] (II) modeset(0): EDID for output DSI-1
+109:[    16.919] (II) modeset(0): Printing probed modes for output DSI-1
+110:[    16.919] (II) modeset(0): Modeline "1200x1920"x58.9  153.60  1200 1280 1290 1330  1920 1940 1944 1961 +hsync +vsync (115.5 kHz eP)
+111:[    16.919] (II) modeset(0): Output DSI-1 connected
+112:[    16.919] (II) modeset(0): Using exact sizes for initial modes
+113:[    16.919] (II) modeset(0): Output DSI-1 using initial mode 1200x1920 +0+0
+114:[    16.919] (==) modeset(0): Using gamma correction (1.0, 1.0, 1.0)
+115:[    16.919] (==) modeset(0): DPI set to (96, 96)
+123:[    17.149] (==) modeset(0): Backing store enabled
+124:[    17.149] (==) modeset(0): Silken mouse enabled
+125:[    17.273] (II) modeset(0): Initializing kms color map for depth 24, 8 bpc.
+126:[    17.273] (==) modeset(0): DPMS enabled
+127:[    17.273] (II) modeset(0): [DRI2] Setup complete
+128:[    17.273] (II) modeset(0): [DRI2]   DRI driver: sprd
+129:[    17.273] (II) modeset(0): [DRI2]   VDPAU driver: sprd
+150:[    17.291] (II) Initializing extension DRI3
+156:[    17.292] (II) Initializing extension GLX
+157:[    17.293] (EE) AIGLX error: dlopen of /usr/lib/aarch64-linux-gnu/dri/sprd_dri.so failed (/usr/lib/aarch64-linux-gnu/dri/sprd_dri.so: cannot open shared object file: No such file or directory)
+158:[    17.293] (EE) AIGLX error: unable to load driver sprd
+159:[    17.335] (II) IGLX: Loaded and initialized swrast
+160:[    17.335] (II) GLX: Initialized DRISWRAST GL provider for screen 0
+163:[    17.336] (II) Initializing extension XFree86-DRI
+164:[    17.336] (II) Initializing extension DRI2
+165:[    17.341] (II) modeset(0): Damage tracking initialized
+166:[    17.341] (II) modeset(0): Setting screen physical size to 317 x 508
+190:[    17.522] (II) modeset(0): Disabling kernel dirty updates, not required.
+===DRMERR===
+[    0.039694] /soc/mm/dpu@20300000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    0.039716] /soc/mm/dsi@20400000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000/panel@0
+[    0.039737] /soc/mm/dsi@20400000: Fixed dependency cycle(s) with /soc/mm/dpu@20300000
+[    0.039762] /soc/mm/dsi@20400000/panel@0: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    0.047981] /soc/mm/dpu@20300000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    0.048057] /soc/mm/dsi@20400000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000/panel@0
+[    0.048077] /soc/mm/dsi@20400000: Fixed dependency cycle(s) with /soc/mm/dpu@20300000
+[    0.048101] /soc/mm/dsi@20400000/panel@0: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    0.048205] /soc/mm/dpu@20300000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    0.048385] /soc/mm/dpu@20300000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    0.048434] /soc/mm/dsi@20400000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000/panel@0
+[    0.048453] /soc/mm/dsi@20400000: Fixed dependency cycle(s) with /soc/mm/dpu@20300000
+[    0.048526] /soc/mm/dsi@20400000/panel@0: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    0.915415] platform 20300000.dpu: Adding to iommu group 0
+[    0.917817] /soc/mm/dsi@20400000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000/panel@0
+[    0.917886] /soc/mm/dsi@20400000/panel@0: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    3.958386] panel-generic-dsi 20400000.dsi.0: lanes 4, format 0, mode 3
+[    3.961267] sprd-drm-drv display-subsystem: bound 20300000.dpu (ops dpu_component_ops)
+[    3.961500] sprd-drm-drv display-subsystem: bound 20400000.dsi (ops dsi_component_ops)
+[    4.447200] panel-generic-dsi 20400000.dsi.0: display_on (cmd-mode) ret=0
+[    4.575203] sprd-drm-drv display-subsystem: [drm] LAYDUMP[1] idx=0 base=90000000 size=078004b0 pitch=1200 fmt=00000030 num_planes=1
+[    4.575215] sprd-drm-drv display-subsystem: [drm] DPUDUMP[1] stopped=1 CTRL=00000000 INT_EN=00000037 INT_STS=00000000 DPI_CTRL=00000000
+[    4.575223] sprd-drm-drv display-subsystem: [drm] DPUDUMP[1] PANEL=078004b0 LAY_CTRL=00010039 LAY_SIZE=078004b0 LAY_PITCH=000004b0 LAY_BASE0=90000000 LAY_POS=00000000
+[    4.575339] sprd-drm-drv display-subsystem: [drm] LAYDUMP[2] idx=0 base=90000000 size=078004b0 pitch=1200 fmt=00000030 num_planes=1
+[    4.575349] sprd-drm-drv display-subsystem: [drm] DPUDUMP[2] stopped=0 CTRL=00000000 INT_EN=00000037 INT_STS=00000000 DPI_CTRL=00000000
+[    4.575357] sprd-drm-drv display-subsystem: [drm] DPUDUMP[2] PANEL=078004b0 LAY_CTRL=00010039 LAY_SIZE=078004b0 LAY_PITCH=000004b0 LAY_BASE0=90000000 LAY_POS=00000000
+[    4.714849] sprd-drm-drv display-subsystem: [drm] LAYDUMP[3] idx=0 base=90000000 size=078004b0 pitch=1200 fmt=00000030 num_planes=1
+[    4.714858] sprd-drm-drv display-subsystem: [drm] DPUDUMP[3] stopped=0 CTRL=00000000 INT_EN=00000037 INT_STS=00000000 DPI_CTRL=00000000
+[    4.714866] sprd-drm-drv display-subsystem: [drm] DPUDUMP[3] PANEL=078004b0 LAY_CTRL=00010039 LAY_SIZE=078004b0 LAY_PITCH=000004b0 LAY_BASE0=90000000 LAY_POS=00000000
+[    4.850863] sprd-drm-drv display-subsystem: [drm] fb0: sprddrmfb frame buffer device
+[    4.851022] sprd-drm-drv display-subsystem: [drm] LAYDUMP[4] idx=0 base=90000000 size=078004b0 pitch=1200 fmt=00000030 num_planes=1
+[    4.851072] sprd-drm-drv display-subsystem: [drm] DPUDUMP[4] stopped=0 CTRL=00000000 INT_EN=00000037 INT_STS=00000000 DPI_CTRL=00000000
+[    4.851119] sprd-drm-drv display-subsystem: [drm] DPUDUMP[4] PANEL=078004b0 LAY_CTRL=00010039 LAY_SIZE=078004b0 LAY_PITCH=000004b0 LAY_BASE0=90000000 LAY_POS=00000000
+[    8.656280] sprd-drm-drv display-subsystem: [drm] LAYDUMP[5] idx=0 base=90000000 size=078004b0 pitch=1200 fmt=00000030 num_planes=1
+[    8.791049] sprd-drm-drv display-subsystem: [drm] LAYDUMP[6] idx=0 base=90000000 size=078004b0 pitch=1200 fmt=00000030 num_planes=1
+[    8.840190] systemd[1]: Created slice system-systemd\x2dbacklight.slice - Slice /system/systemd-backlight.
+[    9.362534] systemd[1]: Starting systemd-backlight@backlight:backlight.service - Load/Save Screen Backlight Brightness of backlight:backlight...
+[    9.420207] systemd[1]: Finished systemd-backlight@backlight:backlight.service - Load/Save Screen Backlight Brightness of backlight:backlight.
+===BL===
+/sys/class/backlight/backlight/brightness=1250
+/sys/class/backlight/backlight/max_brightness=2499

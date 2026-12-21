@@ -1,0 +1,12 @@
+[Unit]
+Description=Power on and expose EZpad M10 Bluetooth
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ezpad-bt-ready
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

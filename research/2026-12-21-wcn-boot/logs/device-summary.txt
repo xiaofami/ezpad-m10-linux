@@ -1,0 +1,59 @@
+systemd-analyze; systemd-analyze blame | head -20; ip -br link 
+; bluetoothctl show | head -8; hciconfig; nmcli -terse -f IN-USE,SSID,SIGNAL dev 
+ wifi list | head -10; ls -l /dev/disk/by-partlabel/boot_b; sha256sum /dev/disk/ 
+by-partlabel/boot_b; ls -l /root/boot_b-backup-* /root/boot-v0-avb-wcn.img 2>&1; 
+
+Startup finished in 6.664s (kernel) + 10.414s (userspace) = 17.079s 
+graphical.target reached after 10.411s in userspace.
+2.540s blueman-mechanism.service
+2.466s NetworkManager.service
+1.936s armbian-led-state.service
+1.897s accounts-daemon.service
+1.850s alsa-restore.service
+1.835s chrony.service
+1.760s dbus.service
+1.552s user@0.service
+1.416s user@1000.service
+1.371s lm-sensors.service
+1.327s e2scrub_reap.service
+1.322s dev-mmcblk0p3.device
+1.300s ezpad-silead-bind.service
+ 956ms polkit.service
+ 891ms udisks2.service
+ 815ms rng-tools-debian.service
+ 657ms ModemManager.service
+ 648ms rsyslog.service
+ 620ms systemd-remount-fs.service
+ 475ms armbian-ramlog.service
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+sit0@NONE        DOWN           0.0.0.0 <NOARP> 
+wlan0            DORMANT        <wlan0-mac> <NO-CARRIER,BROADCAST,MULTICAST,UP,LOWER_UP> 
+Controller <hci0-bdaddr> (public)
+	Manufacturer: 0x01ec (492)
+	Version: 0x09 (9)
+	Name: ezpad-m10
+	Alias: ezpad-m10
+	Class: 0x000c0000 (786432)
+	Powered: yes
+	PowerState: on
+hci0:	Type: Primary  Bus: SDIO
+	BD Address: <hci0-bdaddr>  ACL MTU: 1021:8  SCO MTU: 240:3
+	UP RUNNING 
+	RX bytes:904 acl:0 sco:0 events:68 errors:0
+	TX bytes:4631 acl:0 sco:0 commands:68 errors:0
+
+ ::100
+ :<ssid>:100
+ :<5g-ssid>:100
+ ::100
+ :<neighbor-ssid>:72
+ :<neighbor-ssid>:72
+ ::67
+ :绿地剑桥2.4:47
+ :liujia:47
+ ::44
+lrwxrwxrwx 1 root root 16 Nov 20 23:31 /dev/disk/by-partlabel/boot_b -> ../../mmcblk3p43
+54dfea47d0136fd340b132c8261e0ac78cbd54fcc75fb293fd07c6d85f0aec13  /dev/disk/by-partlabel/boot_b
+-rw-r--r-- 1 root root 67108864 Nov 20 23:31 /root/boot_b-backup-56f81d3596a2bd0ddf9e03980c151dd439bb077fb28fb296db96bc1a520feebf.img
+-rw-r--r-- 1 root root 67108864 Nov 20 23:06 /root/boot-v0-avb-wcn.img
+root@ezpad-m10:~# 

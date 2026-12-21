@@ -1,0 +1,2 @@
+#!/bin/bash
+exec $HOME/ndk/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf "$@"

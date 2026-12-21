@@ -1,0 +1,22 @@
+diff --git a/drivers/net/wireless/unisoc/cmd.c b/drivers/net/wireless/unisoc/cmd.c
+index 46870dc..2a20b37 100644
+--- a/drivers/net/wireless/unisoc/cmd.c
++++ b/drivers/net/wireless/unisoc/cmd.c
+@@ -595,7 +595,16 @@ int sc23xx_cmd_set_rekey_data(struct sc23xx_vif *vif,
+ 
+ int sc23xx_cmd_set_probe_req_ie(struct sc23xx_vif *vif, const u8 *ie, u16 ie_len)
+ {
+-	return sc23xx_cmd_set_ie(vif, SC23XX_IE_PROBE_REQ, ie, ie_len);
++	/*
++	 * MARLIN3_20A_W21.15.3 asserts in cmd_tx.c:3803 on CMD_SET_IE for the
++	 * probe request as soon as wpa_supplicant's extra IEs are passed
++	 * (extended capabilities + OWE + WFA vendor IE, 24 bytes); a short
++	 * vendor IE was accepted.  Keep the firmware's own probe request
++	 * template: forwarding these IEs wedges the chip on every
++	 * wpa_supplicant scan, including the one a connect starts with.
++	 */
++	pr_debug("sc23xx: ignoring %u bytes of probe request IEs\n", ie_len);
++	return 0;
+ }
+ 
+ int sc23xx_cmd_scan(struct sc23xx_vif *vif,

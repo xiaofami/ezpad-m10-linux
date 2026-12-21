@@ -1,0 +1,42 @@
+===IRQ===
+           CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       
+  9:          0          0          0          0          0          0          0          0    GICv3  25 Level     vgic
+ 11:          0          0          0          0          0          0          0          0    GICv3  30 Level     kvm guest ptimer
+ 12:          0          0          0          0          0          0          0          0    GICv3  27 Level     kvm guest vtimer
+ 13:      18737      11702      12608      12272      11845      11262      15478      20521    GICv3  26 Level     arch_timer
+ 16:          1          0          0          0          0          0          0          0    GICv3 205 Level     spi0.0
+ 17:          0          0          0          0          0          0          0          0   spi0.0   1 Edge      sc2730-rtc
+ 18:          0          0          0          0          0          0          0          0    GICv3  45 Level     70500000.i2c
+ 19:          1          0          0          0          0          0          0          0    GICv3  46 Level     70600000.i2c
+ 21:        690          0          0          0          0          0          0          0    GICv3  47 Level     70700000.i2c
+ 23:          0          0          0          0          0          0          0          0    GICv3 111 Level     sprd-wdt
+ 24:      20718          0          0          0          0          0          0          0    GICv3  51 Level     mmc0
+ 25:       6259          0          0          0          0          0          0          0    GICv3  42 Level     mmc3
+ 26:          1          0          0          0          0          0          0          0    GICv3 114 Level     320a0000.mailbox
+ 27:          0          0          0          0          0          0          0          0    GICv3 115 Level     320a0000.mailbox
+ 28:          0          0          0          0          0          0          0          0    GICv3 116 Level     320a0000.mailbox
+ 29:          0          0          0          0          0          0          0          0    GICv3 214 Level     sprd_mcdt_ap
+ 30:          0          0          0          0          0          0          0          0    GICv3 213 Level     sprd_dma
+ 31:        878          0          0          0          0          0          0          0    GICv3  59 Level     DPU
+ 32:          0          0          0          0          0          0          0          0   spi0.0   4 Edge      sc2730-eic.4.auto
+ 33:       1138          0          0          0          0          0          0          0    GICv3 101 Level     musb-hdrc.13.auto
+ 34:          0          0          0          0          0          0          0          0   spi0.0   9 Level     sc27xx_pd
+ 35:          1          0          0          0          0          0          0          0   spi0.0   8 Level     sc27xx_typec
+ 37:          0          0          0          0          0          0          0          0   spi0.0   3 Edge      sc2730-fgu
+ 38:          0          0          0          0          0          0          0          0 sprd-pmic-eic   3 Edge      sc2730-fgu
+ 39:          0          0          0          0          0          0          0          0 sprd-gpio   1 Edge      Power Key
+ 40:       9013          0          0          0          0          0          0          0    GICv3  92 Level     panfrost-gpu, panfrost-mmu, panfrost-job
+ 60:          0          0          0          0          0          0          0          0 sprd-gpio 124 Edge      Volume Down Key
+ 61:          0          0          0          0          0          0          0          0 sprd-gpio 125 Edge      Volume Up Key
+IPI0:      1485       1449       1603       1485       1378       1340       1109       1622       Rescheduling interrupts
+IPI1:     15545      17657      22821      18220      17853      18972      11815      17041       Function call interrupts
+IPI2:         0          0          0          0          0          0          0          0       CPU stop interrupts
+IPI3:         0          0          0          0          0          0          0          0       CPU stop NMIs
+IPI4:      3043       2885       1916       2197       2664       2567       1545       2186       Timer broadcast interrupts
+IPI5:      3939        665        836        754        566        689       1133       2772       IRQ work interrupts
+IPI6:         0          0          0          0          0          0          0          0       CPU backtrace interrupts
+IPI7:         0          0          0          0          0          0          0          0       KGDB roundup interrupts
+Err:          0
+===DSIDBG===
+head: error reading '/sys/kernel/debug/dri/0/DSI-1': Is a directory
+[helper: remote exit code 1]

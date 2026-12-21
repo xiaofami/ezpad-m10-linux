@@ -1,0 +1,4 @@
+[  0.00s] ssh poweroff sent
+[  0.03s] port22 UP
+[  5.65s] port22 DOWN
+[ 77.73s] done down=5.648015975952148 up=None

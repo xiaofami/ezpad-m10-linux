@@ -1,0 +1,43 @@
+MIT License
+
+Copyright (c) 2026 xiaofami and the EZpad M10 Linux port contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Scope / 许可证范围说明
+
+The MIT license above applies to the original documentation, scripts and
+research notes of this project. It does NOT override the licenses of files
+derived from other projects:
+
+- `kernel-patches/` and `dts/ums512-ezpad-m10.dts`: Linux kernel patches and
+  device tree sources, distributed under GPL-2.0 (the DTS header is
+  `GPL-2.0 OR MIT`). Derived from Linux and the beebono/thwonp SPRD trees;
+  patches 0007-0013 originate from thwonp/linux-mainline-sprd.
+- Upstream projects credited in `ACKNOWLEDGEMENTS.md`, `reference/stock-dts/`,
+  `research/2026-12-20-display-touch/vendor-kernel-ums512/` and any quoted
+  third-party material retain their original licenses and copyrights; see
+  `ACKNOWLEDGEMENTS.md`.
+- Parts of the documentation summarize findings from thwonp/base618
+  (CC-BY-4.0) and are credited there.
+
+No proprietary firmware, disk images, partition dumps or private keys are
+included in this repository.

@@ -1,0 +1,13 @@
+[Unit]
+Description=EZpad M10 Charger Mode UI
+After=sysinit.target local-fs.target
+Conflicts=shutdown.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/ezpad-charger-ui
+Restart=no
+TimeoutStopSec=5
+
+[Install]
+WantedBy=charger.target

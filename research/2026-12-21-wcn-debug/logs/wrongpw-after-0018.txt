@@ -1,0 +1,46 @@
+echo ===WRONG_PW_0018; nmcli -w 25 device wifi connect <ssid>  
+password ezpad_wrongpw_test ifname wlan0 2>&1; echo rc=$?; sleep 1; echo ===DMES 
+G; echo assert_count=$(dmesg | grep -cE "fw assert|wcn_assert_interface"); echo  
+reopen_count=$(dmesg | grep -c "reopening"); dmesg | grep -E "reopening|fw asser 
+t|wcn_assert" | tail -6; echo ===STATE; ip link show wlan0 | head -2; iw dev wla 
+n0 link 2>&1 | head -3; echo ===WPALOG; journalctl -b --no-pager 2>/dev/null | g 
+rep -iE "wpa_supplicant|NetworkManager.*wlan0|wlan0:" | tail -18; nmcli connecti 
+on delete <ssid> 2>&1 | head -1; echo ===RESCAN; wpa_cli -i wlan0 scan 2>&1; sle 
+
+===WRONG_PW_0018
+[   47.895579] ieee80211 phy0: command 11 status: ARG_ERROR
+Passwords or encryption keys are required to access the wireless network '<ssid>'.
+Warning: password for '802-11-wireless-security.psk' not given in 'passwd-file' and nmcli cannot ask without '--ask' option.
+Error: Connection activation failed: Secrets were required, but not provided.
+rc=4
+===DMESG
+assert_count=0
+reopen_count=0
+===STATE
+3: wlan0: <NO-CARRIER,BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state DORMANT mode DORMANT group default qlen 1000
+    link/ether <wlan0-mac> brd ff:ff:ff:ff:ff:ff
+Not connected.
+===WPALOG
+Nov 21 09:15:37 ezpad-m10 NetworkManager[1111]: <info>  [1795252537.0106] device (wlan0): state change: prepare -> config (reason 'none', managed-type: 'full')
+Nov 21 09:15:37 ezpad-m10 NetworkManager[1111]: <info>  [1795252537.0124] device (wlan0): Activation: (wifi) connection '<ssid>' has security, and secrets exist.  No new secrets needed.
+Nov 21 09:15:37 ezpad-m10 wpa_supplicant[1113]: wlan0: Trying to associate with SSID '<ssid>'
+Nov 21 09:15:37 ezpad-m10 NetworkManager[1111]: <info>  [1795252537.0385] device (wlan0): supplicant interface state: scanning -> associating
+Nov 21 09:15:37 ezpad-m10 wpa_supplicant[1113]: wlan0: Associated with <ap-bssid-24g>
+Nov 21 09:15:37 ezpad-m10 wpa_supplicant[1113]: wlan0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+Nov 21 09:15:37 ezpad-m10 NetworkManager[1111]: <info>  [1795252537.1007] device (wlan0): supplicant interface state: associating -> 4way_handshake
+Nov 21 09:15:41 ezpad-m10 wpa_supplicant[1113]: wlan0: CTRL-EVENT-DISCONNECTED bssid=<ap-bssid-24g> reason=3
+Nov 21 09:15:41 ezpad-m10 wpa_supplicant[1113]: wlan0: WPA: 4-Way Handshake failed - pre-shared key may be incorrect
+Nov 21 09:15:41 ezpad-m10 wpa_supplicant[1113]: wlan0: CTRL-EVENT-SSID-TEMP-DISABLED id=0 ssid="<ssid>" auth_failures=1 duration=10 reason=WRONG_KEY
+Nov 21 09:15:41 ezpad-m10 wpa_supplicant[1113]: wlan0: CTRL-EVENT-REGDOM-CHANGE init=CORE type=WORLD
+Nov 21 09:15:41 ezpad-m10 NetworkManager[1111]: <info>  [1795252541.2476] device (wlan0): supplicant interface state: 4way_handshake -> disconnected
+Nov 21 09:15:41 ezpad-m10 NetworkManager[1111]: <info>  [1795252541.2479] device (wlan0): Activation: (wifi) disconnected during association, asking for new key
+Nov 21 09:15:41 ezpad-m10 NetworkManager[1111]: <info>  [1795252541.2480] device (wlan0): state change: config -> need-auth (reason 'supplicant-disconnect', managed-type: 'full')
+Nov 21 09:15:41 ezpad-m10 NetworkManager[1111]: <warn>  [1795252541.2539] device (wlan0): no secrets: No agents were available for this request.
+Nov 21 09:15:41 ezpad-m10 NetworkManager[1111]: <info>  [1795252541.2540] device (wlan0): state change: need-auth -> failed (reason 'no-secrets', managed-type: 'full')
+Nov 21 09:15:41 ezpad-m10 NetworkManager[1111]: <warn>  [1795252541.2551] device (wlan0): Activation: failed for connection '<ssid>'
+Nov 21 09:15:41 ezpad-m10 NetworkManager[1111]: <info>  [1795252541.2558] device (wlan0): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+Connection '<ssid>' (10488f17-bf36-432d-964d-d610a0f79e8e) successfully deleted.
+===RESCAN
+FAIL-BUSY
+38
+root@ezpad-m10:~# 

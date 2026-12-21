@@ -1,0 +1,10 @@
+#!/bin/bash
+# U-Boot 调用 "ar rcs ..."，llvm-ar 需要 "-rcs"
+args=()
+for a in "$@"; do
+  case "$a" in
+    rcs|rc|cr|r|s|q|c|d|t|x|p) args+=("-$a") ;;
+    *) args+=("$a") ;;
+  esac
+done
+exec $HOME/ndk/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-ar "${args[@]}"

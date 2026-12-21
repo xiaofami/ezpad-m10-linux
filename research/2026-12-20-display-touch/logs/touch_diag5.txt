@@ -1,0 +1,43 @@
+===DEFER===
+===BIND===
+ls: cannot access '/sys/bus/i2c/devices/3-0038/driver': No such file or directory
+OF_NAME=touchscreen
+OF_FULLNAME=/soc/apb@70000000/i2c@600000/touchscreen@38
+OF_COMPATIBLE_0=edt,edt-ft5506
+OF_COMPATIBLE_N=1
+MODALIAS=of:NtouchscreenT(null)Cedt,edt-ft5506
+===REG===
+regulator.0
+regulator.1
+regulator.10
+regulator.11
+regulator.12
+regulator.13
+regulator.14
+regulator.15
+regulator.16
+regulator.17
+grep: /sys/kernel/debug/regulator/regulators: No such file or directory
+===GPIO===
+ gpio-50  (                    |reset               ) out hi ACTIVE LOW
+===ERR===
+1490:[   60.358239] WARNING: drivers/gpio/gpiolib.c:429 at gpiod_get_direction+0x188/0x1e0, CPU#1: cat/1846
+1509:[   60.358354] Call trace:
+1527:[   89.040937] WARNING: drivers/gpio/gpiolib.c:429 at gpiod_get_direction+0x188/0x1e0, CPU#4: cat/2083
+1546:[   89.041511] Call trace:
+1563:[   89.042000] WARNING: drivers/gpio/gpiolib.c:429 at gpiod_get_direction+0x188/0x1e0, CPU#4: cat/2083
+1582:[   89.042554] Call trace:
+1599:[   89.043015] WARNING: drivers/gpio/gpiolib.c:429 at gpiod_get_direction+0x188/0x1e0, CPU#4: cat/2083
+1618:[   89.043562] Call trace:
+1635:[   89.044134] WARNING: drivers/gpio/gpiolib.c:429 at gpiod_get_direction+0x188/0x1e0, CPU#4: cat/2083
+1654:[   89.044330] Call trace:
+1671:[   89.044498] WARNING: drivers/gpio/gpiolib.c:429 at gpiod_get_direction+0x188/0x1e0, CPU#4: cat/2083
+1690:[   89.044693] Call trace:
+1707:[   89.044859] WARNING: drivers/gpio/gpiolib.c:429 at gpiod_get_direction+0x188/0x1e0, CPU#4: cat/2083
+1726:[   89.045050] Call trace:
+1743:[   89.045216] WARNING: drivers/gpio/gpiolib.c:429 at gpiod_get_direction+0x188/0x1e0, CPU#4: cat/2083
+1762:[   89.045413] Call trace:
+1779:[   89.045575] WARNING: drivers/gpio/gpiolib.c:429 at gpiod_get_direction+0x188/0x1e0, CPU#4: cat/2083
+1798:[   89.045771] Call trace:
+1815:[   89.045958] WARNING: drivers/gpio/gpiolib.c:429 at gpiod_get_direction+0x188/0x1e0, CPU#4: cat/2083
+1834:[   89.046155] Call trace:

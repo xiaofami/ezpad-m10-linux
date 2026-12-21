@@ -1,0 +1,55 @@
+diff --git a/drivers/power/supply/bq256xx_charger.c b/drivers/power/supply/bq256xx_charger.c
+index de780a846..d3bb32428 100644
+--- a/drivers/power/supply/bq256xx_charger.c
++++ b/drivers/power/supply/bq256xx_charger.c
+@@ -1549,6 +1549,15 @@ static int bq256xx_power_supply_init(struct bq256xx_device *bq,
+ 		return PTR_ERR(bq->charger);
+ 	}
+ 
++	/*
++	 * The battery power supply only exposes the charger's charge-current and
++	 * charge-voltage limit knobs; it has no capacity/status and UPower
++	 * displays it as an extra empty battery.  Boards with a real fuel gauge
++	 * (e.g. the SC2730 FGU on EZpad M10) opt out via DT.
++	 */
++	if (device_property_read_bool(bq->dev, "ti,no-battery-psy"))
++		return 0;
++
+ 	bq->battery = devm_power_supply_register(bq->dev,
+ 						      &bq256xx_battery_desc,
+ 						      psy_cfg);
+@@ -1666,22 +1675,30 @@ static int bq256xx_hw_init(struct bq256xx_device *bq)
+ 		return ret;
+ 
+ 	ret = bq->chip_info->bq256xx_set_ichg(bq,
+-				bq->chip_info->bq256xx_def_ichg);
++			bat_info->constant_charge_current_max_ua > 0 ?
++			bat_info->constant_charge_current_max_ua :
++			bq->chip_info->bq256xx_def_ichg);
+ 	if (ret)
+ 		return ret;
+ 
+ 	ret = bq->chip_info->bq256xx_set_iprechg(bq,
+-				bat_info->precharge_current_ua);
++			bat_info->precharge_current_ua > 0 ?
++			bat_info->precharge_current_ua :
++			bq->chip_info->bq256xx_def_iprechg);
+ 	if (ret)
+ 		return ret;
+ 
+ 	ret = bq->chip_info->bq256xx_set_vbatreg(bq,
+-				bq->chip_info->bq256xx_def_vbatreg);
++			bat_info->constant_charge_voltage_max_uv > 0 ?
++			bat_info->constant_charge_voltage_max_uv :
++			bq->chip_info->bq256xx_def_vbatreg);
+ 	if (ret)
+ 		return ret;
+ 
+ 	ret = bq->chip_info->bq256xx_set_iterm(bq,
+-				bat_info->charge_term_current_ua);
++			bat_info->charge_term_current_ua > 0 ?
++			bat_info->charge_term_current_ua :
++			bq->chip_info->bq256xx_def_iterm);
+ 	if (ret)
+ 		return ret;
+ 

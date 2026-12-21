@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+# GNU-sed -i compatibility shim for macOS builds.
+# Only intercepts in-place (-i) edits; everything else goes to /usr/bin/sed.
+import sys, os, re, subprocess
+
+args = sys.argv[1:]
+if not any(a == '-i' or a.startswith('-i') for a in args):
+    sys.exit(subprocess.call(['/usr/bin/sed'] + args))
+
+# parse options: -i, -e SCRIPT, -E/-r, --, files
+scripts = []
+files = []
+inplace = False
+i = 0
+ext = ''
+while i < len(args):
+    a = args[i]
+    if a == '--':
+        files += args[i+1:]; break
+    if a == '-i':
+        inplace = True; i += 1; continue
+    if a.startswith('-i'):
+        inplace = True; ext = a[2:]; i += 1; continue
+    if a == '-e':
+        scripts.append(args[i+1]); i += 2; continue
+    if a == '-E' or a == '-r' or a == '-n' or a == '-e':
+        i += 1; continue
+    if a.startswith('-'):
+        i += 1; continue
+    if not scripts:
+        scripts.append(a)
+    else:
+        files.append(a)
+    i += 1
+
+def translate(pat):
+    # GNU BRE -> Python regex
+    out = ''
+    j = 0
+    while j < len(pat):
+        c = pat[j]
+        if c == '\\' and j + 1 < len(pat):
+            n = pat[j+1]
+            if n == '+': out += '+'
+            elif n == '?': out += '?'
+            elif n == '|': out += '|'
+            elif n == '(' : out += '('
+            elif n == ')': out += ')'
+            elif n == 'x' and j + 3 < len(pat):
+                out += re.escape(chr(int(pat[j+2:j+4], 16))); j += 2
+            else: out += re.escape(n)
+            j += 2; continue
+        if c in '[]^$.*+?{}()|':
+            if c == '$': out += '$'
+            else: out += c
+        else: out += re.escape(c)
+        j += 1
+    return out
+
+for script in scripts:
+    if not script.startswith('s/'):
+        print('sed-wrapper: unsupported -i script: %r' % script, file=sys.stderr); sys.exit(1)
+    # split on unescaped /
+    parts = re.split(r'(?<!\\)/', script)
+    pat, repl, flags = parts[1], parts[2], (parts[3] if len(parts) > 3 else '')
+    rx = re.compile(translate(pat).encode(), re.M)
+    r = repl
+    # handle \xHH and \n in replacement
+    rb = bytearray()
+    k = 0
+    while k < len(r):
+        if r[k] == '\\' and k+1 < len(r):
+            nx = r[k+1]
+            if nx == 'x' and k+3 < len(r):
+                rb.append(int(r[k+2:k+4], 16)); k += 4; continue
+            if nx == 'n': rb.append(10); k += 2; continue
+            rb.append(ord(nx)); k += 2; continue
+        rb.append(ord(r[k])); k += 1
+    rb = bytes(rb)
+    for f in files:
+        data = open(f, 'rb').read()
+        if 'g' in flags:
+            new = rx.sub(lambda m: rb, data)
+        else:
+            new = rx.sub(lambda m: rb, data, count=1)
+        if ext == '':
+            open(f, 'wb').write(new)
+        else:
+            backup = f + ext
+            open(backup, 'wb').write(data)
+            open(f, 'wb').write(new)
+sys.exit(0)

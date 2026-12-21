@@ -1,0 +1,72 @@
+diff --git a/drivers/input/touchscreen/silead.c b/drivers/input/touchscreen/silead.c
+index 5ccc96764..b9425c3d5 100644
+--- a/drivers/input/touchscreen/silead.c
++++ b/drivers/input/touchscreen/silead.c
+@@ -66,6 +66,7 @@ enum silead_ts_power {
+ struct silead_ts_data {
+ 	struct i2c_client *client;
+ 	struct gpio_desc *gpio_power;
++	struct gpio_desc *gpio_reset;
+ 	struct input_dev *input;
+ 	struct input_dev *pen_input;
+ 	struct regulator_bulk_data regulators[2];
+@@ -200,6 +201,18 @@ static void silead_ts_set_power(struct i2c_client *client,
+ 	}
+ }
+ 
++static void silead_ts_reset_gpio(struct silead_ts_data *data)
++{
++	if (!data->gpio_reset)
++		return;
++
++	/* Active-low reset: assert, then release. */
++	gpiod_set_value_cansleep(data->gpio_reset, 1);
++	msleep(20);
++	gpiod_set_value_cansleep(data->gpio_reset, 0);
++	msleep(20);
++}
++
+ static bool silead_ts_handle_pen_data(struct silead_ts_data *data, u8 *buf)
+ {
+ 	u8 *coord = buf + SILEAD_POINT_DATA_LEN;
+@@ -499,6 +512,7 @@ static int silead_ts_get_id(struct i2c_client *client)
+ 
+ static int silead_ts_setup(struct i2c_client *client)
+ {
++	struct silead_ts_data *data = i2c_get_clientdata(client);
+ 	int error;
+ 	u32 status;
+ 
+@@ -539,6 +553,7 @@ static int silead_ts_setup(struct i2c_client *client)
+ 
+ 	silead_ts_set_power(client, SILEAD_POWER_OFF);
+ 	silead_ts_set_power(client, SILEAD_POWER_ON);
++	silead_ts_reset_gpio(data);
+ 
+ 	error = silead_ts_get_id(client);
+ 	if (error) {
+@@ -701,6 +716,11 @@ static int silead_ts_probe(struct i2c_client *client)
+ 		return dev_err_probe(dev, PTR_ERR(data->gpio_power),
+ 				     "Shutdown GPIO request failed\n");
+ 
++	data->gpio_reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(data->gpio_reset))
++		return dev_err_probe(dev, PTR_ERR(data->gpio_reset),
++				     "Reset GPIO request failed\n");
++
+ 	error = silead_ts_setup(client);
+ 	if (error)
+ 		return error;
+@@ -737,10 +757,12 @@ static int silead_ts_suspend(struct device *dev)
+ static int silead_ts_resume(struct device *dev)
+ {
+ 	struct i2c_client *client = to_i2c_client(dev);
++	struct silead_ts_data *data = i2c_get_clientdata(client);
+ 	bool second_try = false;
+ 	int error, status;
+ 
+ 	silead_ts_set_power(client, SILEAD_POWER_ON);
++	silead_ts_reset_gpio(data);
+ 
+  retry:
+ 	error = silead_ts_reset(client);

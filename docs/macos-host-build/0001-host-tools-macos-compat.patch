@@ -1,0 +1,100 @@
+diff --git a/arch/arm64/tools/gen-kernel-hwcaps.sh b/arch/arm64/tools/gen-kernel-hwcaps.sh
+index e7cdcf428..840218494 100644
+--- a/arch/arm64/tools/gen-kernel-hwcaps.sh
++++ b/arch/arm64/tools/gen-kernel-hwcaps.sh
+@@ -17,7 +17,7 @@ echo "/* Generated file - do not edit */"
+ echo ""
+ 
+ grep -E '^#define HWCAP[0-9]*_[A-Z0-9_]+' $1 | \
+-	sed 's/.*HWCAP\([0-9]*\)_\([A-Z0-9_]\+\).*/#define KERNEL_HWCAP_\2\t__khwcap\1_feature(\2)/'
++	sed -E 's/.*HWCAP([0-9]*)_([A-Z0-9_]+).*/#define KERNEL_HWCAP_\2\t__khwcap\1_feature(\2)/'
+ 
+ echo ""
+ echo "#endif /* __ASM_KERNEL_HWCAPS_H */"
+diff --git a/certs/extract-cert.c b/certs/extract-cert.c
+index f3eb2c492..950a4138e 100644
+--- a/certs/extract-cert.c
++++ b/certs/extract-cert.c
+@@ -1,3 +1,16 @@
++/* macOS host build: no OpenSSL headers. No CONFIG_SYSTEM_TRUSTED_KEYS set, so empty list. */
++#ifdef __APPLE__
++#include <stdio.h>
++int main(int argc, char **argv)
++{
++	if (argc > 1) {
++		FILE *f = fopen(argv[argc - 1], "wb");
++		if (f)
++			fclose(f);
++	}
++	return 0;
++}
++#else
+ /* Extract X.509 certificate in DER form from PKCS#11 or PEM.
+  *
+  * Copyright © 2014-2015 Red Hat, Inc. All Rights Reserved.
+@@ -182,3 +195,5 @@ int main(int argc, char **argv)
+ 
+ 	return 0;
+ }
++
++#endif
+diff --git a/scripts/mod/modpost.h b/scripts/mod/modpost.h
+index 2aecb8f25..e74f930ee 100644
+--- a/scripts/mod/modpost.h
++++ b/scripts/mod/modpost.h
+@@ -1,3 +1,8 @@
++/* macOS host build: SDK <unistd.h> pulls in a conflicting uuid_t array type.
++ * Hide it while system headers load so linux/uuid.h's uuid_t struct wins. */
++#if defined(__APPLE__)
++#define uuid_t __darwin_uuid_t_macos_compat
++#endif
+ /* SPDX-License-Identifier: GPL-2.0 */
+ #include <byteswap.h>
+ #include <stdbool.h>
+@@ -10,6 +15,9 @@
+ #include <sys/mman.h>
+ #include <fcntl.h>
+ #include <unistd.h>
++#if defined(__APPLE__)
++#undef uuid_t
++#endif
+ #include <elf.h>
+ #include "../../include/linux/module_symbol.h"
+ 
+diff --git a/usr/gen_init_cpio.c b/usr/gen_init_cpio.c
+index b7296edc6..0af5a99b0 100644
+--- a/usr/gen_init_cpio.c
++++ b/usr/gen_init_cpio.c
+@@ -14,6 +14,32 @@
+ #include <ctype.h>
+ #include <limits.h>
+ 
++#ifdef __APPLE__
++#ifndef O_LARGEFILE
++#define O_LARGEFILE 0
++#endif
++#include <sys/types.h>
++#include <unistd.h>
++static ssize_t compat_copy_file_range(int fd_in, off_t *off_in, int fd_out, off_t *off_out, size_t len, unsigned int flags)
++{
++	char buf[65536];
++	size_t total = 0;
++	ssize_t r;
++	(void)off_in; (void)off_out; (void)flags;
++	while (total < len) {
++		size_t want = len - total;
++		if (want > sizeof(buf)) want = sizeof(buf);
++		r = read(fd_in, buf, want);
++		if (r <= 0) break;
++		if (write(fd_out, buf, r) != r) break;
++		total += r;
++	}
++	return total;
++}
++#define copy_file_range(fi, oi, fo, oo, len, fl) compat_copy_file_range(fi, oi, fo, oo, len, fl)
++#endif
++
++
+ /*
+  * Original work by Jeff Garzik
+  *

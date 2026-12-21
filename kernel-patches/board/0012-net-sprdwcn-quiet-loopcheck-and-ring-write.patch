@@ -1,0 +1,48 @@
+diff --git a/drivers/net/wireless/sprdwcn/platform/mdbg_type.h b/drivers/net/wireless/sprdwcn/platform/mdbg_type.h
+index 831457b082bb..2fb3ef2c3b7b 100644
+--- a/drivers/net/wireless/sprdwcn/platform/mdbg_type.h
++++ b/drivers/net/wireless/sprdwcn/platform/mdbg_type.h
+@@ -44,9 +44,13 @@
+ #define wcn_printk_ratelimited(inter, burst, now, fmt, ...)
+ #endif
+ 
++/*
++ * Ring traffic reports: rate-limited to one per 12 s, but the limiter's own
++ * "callbacks suppressed" lines made it ~10 kernel lines a minute with Wi-Fi
++ * idle. pr_debug, so dynamic debug can still bring them back.
++ */
+ #define wcn_pr_daterate(inter, burst, now, fmt, ...)		\
+-	wcn_printk_ratelimited(inter, burst, now,		\
+-			KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
++	pr_debug(fmt "\n", ##__VA_ARGS__)
+ 
+ #define MDBG_SUCCESS		0
+ #define MDBG_ERR_RING_FULL	1
+diff --git a/drivers/net/wireless/sprdwcn/platform/wcn_procfs.c b/drivers/net/wireless/sprdwcn/platform/wcn_procfs.c
+index b067ed0a535d..fbb9b8fc7618 100755
+--- a/drivers/net/wireless/sprdwcn/platform/wcn_procfs.c
++++ b/drivers/net/wireless/sprdwcn/platform/wcn_procfs.c
+@@ -299,7 +299,8 @@ int mdbg_loopcheck_read(int channel, struct mbuf_t *head,
+ 		memcpy(mdbg_proc->loopcheck.buf, head->buf, head->len);
+ 		mdbg_proc->loopcheck.rcv_len = head->len;
+ 	}
+-	WCN_INFO("rx:%s\n", (char *)(mdbg_proc->loopcheck.buf));
++	/* Every LOOPCHECK_TIMER_INTERVAL seconds, as the tx side -- pr_debug. */
++	WCN_DBG("rx:%s\n", (char *)(mdbg_proc->loopcheck.buf));
+ 	mdbg_proc->fail_count = 0;
+ 	complete(&mdbg_proc->loopcheck.completed);
+ 	complete_kernel_loopcheck();
+diff --git a/drivers/net/wireless/sprdwcn/platform/wcn_txrx.c b/drivers/net/wireless/sprdwcn/platform/wcn_txrx.c
+index c7347b9fde74..c1b0fe80d4a9 100644
+--- a/drivers/net/wireless/sprdwcn/platform/wcn_txrx.c
++++ b/drivers/net/wireless/sprdwcn/platform/wcn_txrx.c
+@@ -327,7 +327,8 @@ int mdbg_tx_cb(int channel, struct mbuf_t *head,
+ 		}
+ 	}
+ 
+-	WCN_INFO("%s, chn:%d\n", __func__, channel);
++	/* Fires for every loopcheck (5 s) -- pr_debug, not pr_info. */
++	WCN_DBG("%s, chn:%d\n", __func__, channel);
+ 	/* PCIe buf is witebuf[], not kmalloc, no need to free */
+ 	sprdwcn_bus_list_free(channel, head, tail, num);
+ 

@@ -1,0 +1,5 @@
+[Unit]
+Description=EZpad M10 Charger Mode
+Wants=sysinit.target local-fs.target usb-gadget.target ezpad-charger-ui.service serial-getty@ttyGS0.service
+After=sysinit.target local-fs.target
+AllowIsolate=yes

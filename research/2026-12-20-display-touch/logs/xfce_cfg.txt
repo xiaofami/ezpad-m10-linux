@@ -1,0 +1,58 @@
+===XORG_CONF===
+total 4
+-rw-r--r-- 1 root root 25 Nov 20 18:28 01-armbian-defaults.conf
+# Default Armbian config
+===XFWM===
+total 56
+-rw-rw-r-- 1 ezpad ezpad   156 Nov 20 19:17 displays.xml
+-rw-rw-r-- 1 ezpad ezpad   157 Nov 20 19:17 thunar.xml
+-rw-rw-r-- 1 ezpad ezpad   171 Nov 20 19:17 xfce4-desktop.xml
+-rw-rw-r-- 1 ezpad ezpad 13072 Nov 20 19:17 xfce4-keyboard-shortcuts.xml
+-rw-rw-r-- 1 ezpad ezpad   350 Nov 20 19:17 xfce4-notifyd.xml
+-rw-rw-r-- 1 ezpad ezpad  4331 Nov 20 19:17 xfce4-panel.xml
+-rw-rw-r-- 1 ezpad ezpad   366 Nov 20 19:17 xfce4-power-manager.xml
+-rw-rw-r-- 1 ezpad ezpad  5436 Nov 20 19:17 xfwm4.xml
+-rw-rw-r-- 1 ezpad ezpad  1842 Nov 20 19:17 xsettings.xml
+/home/ezpad/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml:61:    <property name="vblank_mode" type="string" value="auto"/>
+/home/ezpad/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml:75:    <property name="use_compositing" type="bool" value="true"/>
+===XERR===
+(Thunar:1961): dbind-WARNING **: 19:17:28.282: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+(xfdesktop:1971): dbind-WARNING **: 19:17:28.413: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+(xfsettingsd:1977): dbind-WARNING **: 19:17:28.799: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+(xfce4-power-manager:1980): dbind-WARNING **: 19:17:29.076: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+(polkit-mate-authentication-agent-1:1983): dbind-WARNING **: 19:17:29.142: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+(light-locker:1990): dbind-WARNING **: 19:17:29.149: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+(nm-applet:1988): dbind-WARNING **: 19:17:29.165: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+(polkit-mate-authentication-agent-1:1983): GLib-CRITICAL **: 19:17:29.190: g_variant_new_string: assertion 'string != NULL' failed
+
+(polkit-mate-authentication-agent-1:1983): polkit-mate-1-WARNING **: 19:17:29.192: Failed to register client: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.SessionManager was not provided by any .service files
+
+(blueman-applet:1978): dbind-WARNING **: 19:17:29.245: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+(wrapper-2.0:2048): dbind-WARNING **: 19:17:30.555: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+(wrapper-2.0:2061): dbind-WARNING **: 19:17:30.785: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+blueman-applet 19.17.30 WARNING  PluginManager:153 __load_plugin: Not loading DhcpClient because its conflict has higher priority
+blueman-applet 19.17.30 WARNING  PluginManager:153 __load_plugin: Not loading PPPSupport because its conflict has higher priority
+Video brightness switch setting not available.
+Video brightness switch setting not available.
+blueman-applet 19.17.31 WARNING  DiscvManager:122 update_menuitems: warning: Adapter is None
+
+(blueman-tray:2085): dbind-WARNING **: 19:17:31.542: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+(xfce4-power-manager:1980): libxfce4ui-WARNING **: 19:21:41.195: ICE I/O Error
+
+(xfce4-power-manager:1980): libxfce4ui-WARNING **: 19:21:41.195: Disconnected from session manager.
+
+(xfsettingsd:1947): libxfce4ui-WARNING **: 19:21:41.195: ICE I/O Error
+
+(xfsettingsd:1947): libxfce4ui-WARNING **: 19:21:41.196: Disconnected from session manager.
+
+(xfce4-panel:1953): libxfce4ui-WARNING **: 19:21:41.218: ICE I/O Error

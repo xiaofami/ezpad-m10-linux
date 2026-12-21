@@ -1,0 +1,16 @@
+diff --git a/drivers/net/wireless/sprdwcn/Makefile b/drivers/net/wireless/sprdwcn/Makefile
+index 13c7e59..b6c72f8 100755
+--- a/drivers/net/wireless/sprdwcn/Makefile
++++ b/drivers/net/wireless/sprdwcn/Makefile
+@@ -12,6 +12,11 @@ subdir-ccflags-y := \
+ 	-I $(src)/platform/gnss \
+ 	-I $(src)/sleep
+ 
++# The vendor BSP sets this for user builds; it sets the initial armlog state
++# and selects reset (not the debug dump that leaves the chip dead) on firmware
++# assert in wcn_procfs.c.  platform/Makefile is not used by this trimmed build.
++ccflags-y += -DFLAG_WCN_USER
++
+ obj-$(CONFIG_UNISOC_WCN_BSP) += wcn_bsp.o
+ 
+ # core bus + unified platform-driver entry

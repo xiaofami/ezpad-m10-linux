@@ -1,0 +1,42 @@
+diff --git a/drivers/gpu/drm/sprd/sprd_dpu.c b/drivers/gpu/drm/sprd/sprd_dpu.c
+index 05950dea0..33d6ab22e 100644
+--- a/drivers/gpu/drm/sprd/sprd_dpu.c
++++ b/drivers/gpu/drm/sprd/sprd_dpu.c
+@@ -728,6 +728,20 @@ static void sprd_crtc_mode_set_nofb(struct drm_crtc *crtc)
+ 
+ 	drm_display_mode_to_videomode(mode, &dpu->ctx.vm);
+ 
++	/*
++	 * The DPI pixel clock must match the panel mode clock.  The rg-rotate
++	 * tree hardcoded 38.4 MHz (its 720x720 panel); on a 1200x1920 panel
++	 * that runs the DPU at 1/4 speed, causing severe flicker and breaking
++	 * the DSI timing ratio (DSI is programmed from vm.pixelclock).
++	 */
++	if (dpu->ctx.dpi_clk) {
++		int ret = clk_set_rate(dpu->ctx.dpi_clk, dpu->ctx.vm.pixelclock);
++
++		if (ret)
++			drm_warn(dpu->drm, "failed to set dpi clock rate %lu: %d\n",
++				 dpu->ctx.vm.pixelclock, ret);
++	}
++
+ 	drm_for_each_encoder_mask(encoder, crtc->dev,
+ 				  crtc->state->encoder_mask) {
+ 		dsi = encoder_to_dsi(encoder);
+@@ -946,12 +960,10 @@ static int sprd_dpu_context_init(struct sprd_dpu *dpu,
+ 		dev_err(dev, "failed to get DPU dpi clock\n");
+ 		return PTR_ERR(ctx->dpi_clk);
+ 	}
+-	if (ctx->dpi_clk) {
+-		int ret = clk_set_rate(ctx->dpi_clk, 38400000);
+-
+-		if (ret)
+-			dev_warn(dev, "failed to set dpi clock rate: %d\n", ret);
+-	}
++	/*
++	 * The mode pixel clock is only known once a mode is set; program the
++	 * DPI clock from the videomode in sprd_crtc_mode_set_nofb().
++	 */
+ 
+ 	/*
+ 	 * Optional hardware reset. The bootloader leaves the DPU running and

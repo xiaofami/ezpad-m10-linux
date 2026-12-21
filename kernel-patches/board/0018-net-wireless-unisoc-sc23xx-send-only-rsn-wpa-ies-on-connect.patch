@@ -1,0 +1,90 @@
+diff --git a/drivers/net/wireless/unisoc/cmd.c b/drivers/net/wireless/unisoc/cmd.c
+index 0fca110..f9c5df6 100644
+--- a/drivers/net/wireless/unisoc/cmd.c
++++ b/drivers/net/wireless/unisoc/cmd.c
+@@ -306,8 +306,8 @@ int sc23xx_cmd_open(struct sc23xx_vif *vif, const u8 *mac_addr)
+ 	return sc23xx_send_cmd_wait(vif->sdev, skb, NULL, 0);
+ }
+ 
+-static int __maybe_unused sc23xx_cmd_set_ie(struct sc23xx_vif *vif, u8 type,
+-					    const u8 *ie, u16 ie_len)
++static int sc23xx_cmd_set_ie(struct sc23xx_vif *vif, u8 type,
++			     const u8 *ie, u16 ie_len)
+ {
+ 	struct sk_buff *skb;
+ 
+@@ -381,10 +381,43 @@ int sc23xx_cmd_wakeup_fw(struct sc23xx_vif *vif)
+ 	return sc23xx_send_cmd_wait(vif->sdev, skb, NULL, 0);
+ }
+ 
++/*
++ * MARLIN3_20A_W21.15.3 asserts in cmd_tx.c:3803 when CMD_SET_IE carries
++ * the Extended Capabilities element (ID 0x7f) that wpa_supplicant adds
++ * both to probe requests (24-byte extra IEs) and association requests;
++ * the Supported Operating Classes IE (0x3b) it also adds is not known to
++ * this firmware either.  Keep only the RSN IE and the WPA vendor IE that
++ * the association actually needs; the firmware supplies the rest of its
++ * association template.
++ */
++static u16 sc23xx_filter_assoc_ies(const u8 *ie, u16 ie_len, u8 *out)
++{
++	u16 in = 0, o = 0;
++
++	while (in + 2 <= ie_len) {
++		const u8 *e = ie + in;
++		u16 elen = 2 + e[1];
++
++		if (in + elen > ie_len)
++			break;
++		if (e[0] == 0x30 ||
++		    (e[0] == 0xdd && elen >= 6 &&
++		     e[2] == 0x00 && e[3] == 0x50 && e[4] == 0xf2 &&
++		     e[5] == 0x01)) {
++			memcpy(out + o, e, elen);
++			o += elen;
++		}
++		in += elen;
++	}
++	return o;
++}
++
+ int sc23xx_cmd_connect(struct sc23xx_vif *vif, struct cfg80211_connect_params *sme)
+ {
+ 	struct sc23xx_req_connect *req;
+ 	struct sk_buff *skb;
++	u8 *ies;
++	u16 ies_len;
+ 	int ret;
+ 
+ 	if (vif->state == SC23XX_STATE_CONNECTED)
+@@ -406,15 +439,21 @@ int sc23xx_cmd_connect(struct sc23xx_vif *vif, struct cfg80211_connect_params *s
+ 			return ret;
+ 	}
+ 
+-	/*
+-	 * MARLIN3_20A_W21.15.3 also asserts in cmd_tx.c:3803 on CMD_SET_IE
+-	 * with wpa_supplicant's association IEs.  CMD_CONNECT below already
+-	 * carries the WPA version, cipher suites, key management, SSID and
+-	 * BSSID; keep the firmware's own association template.
+-	 */
+-	if (sme->ie_len)
+-		pr_debug("sc23xx: ignoring %u bytes of assoc request IEs\n",
+-			 sme->ie_len);
++	if (sme->ie_len) {
++		ies = kmalloc(sme->ie_len, GFP_KERNEL);
++		if (!ies)
++			return -ENOMEM;
++
++		ies_len = sc23xx_filter_assoc_ies(sme->ie, sme->ie_len, ies);
++		pr_debug("sc23xx: assoc IEs %u -> %u bytes\n",
++			 sme->ie_len, ies_len);
++		if (ies_len)
++			ret = sc23xx_cmd_set_ie(vif, SC23XX_IE_ASSOC_REQ, ies,
++						ies_len);
++		kfree(ies);
++		if (ret)
++			return ret;
++	}
+ 
+ 	skb = sc23xx_cmd_alloc_skb(CMD_CONNECT, sizeof(*req), vif->idx);
+ 	if (!skb)

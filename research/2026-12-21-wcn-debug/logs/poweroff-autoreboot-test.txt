@@ -1,0 +1,484 @@
+sync; systemctl poweroff
+[?2004l[?2004hroot@ezpad-m10:~# [?2004l[?2004h[?2004l
+[ 1827.454258] WCN BASEstop_marlin [MARLIN_BLUETOOTH]
+[ 1827.454335] WCN MEM_PD: mem_pd_mgr mem on/off
+[ 1827.454345] WCN MEM_PD: marlin bt state:1, subsys 0 power 0
+[ 1827.455739] WCN BOOT: : PUB_INT_STS0-0x40
+[ 1827.455810] WCN MEM_PD: bt_thread_delete int
+[ 1827.455833] WCN MEM_PD: mem_pd_power_switch
+[ 1827.459293] WCN MEM_PD: bt iram power down
+[ 1827.459614] WCN MEM_PD: cp bt delete thread ok
+[ 1827.459638] WCN BASEmarlin power state:5, subsys: [MARLIN_BLUETOOTH] power 0
+[ 1827.459650] WCN BASEcan not power off, other module is on
+[ 1827.459660] WCN BASEonly one module open, need to notify loopcheck
+[ 1827.477557] [ASoC: VBC ] dsp_audio_zoom_st_get: 4505:dsp_audio_zoom_st_get value = 0
+[ 1827.477678] [ASoC: VBC ] dsp_audio_zoom_ratio_get: 4535:dsp_audio_zoom_ratio_get value = 0
+[ 1827.477768] [ASoC:SC2730] sprd_codec_info_get, chip_id = 657502208, ver_id=0, AUDIO_CODEC_2730=7
+[ 1827.478052] [ASoC:SC2730] sprd_codec_product_info_get, value = 0, product_info = 14
+[ 1827.478705] [ASoC:SC2730] dac switch 28,shift=4,get=16
+[ 1827.478791] [ASoC:SC2730] dac switch 28,shift=7,get=0
+[ 1827.478822] [ASoC:SC2730] dac switch 28,shift=6,get=0
+[ 1827.478918] [ASoC:SC2730] dac switch 28,shift=3,get=8
+[ 1827.478948] [ASoC:SC2730] dac switch 28,shift=2,get=4
+[ 1827.479005] [ASoC:SC2730] dac switch 28,shift=0,get=0
+[ 1828.988227] ieee80211 phy0: timeout, some RX frames lost
+[ 1829.281029] WCN BOOT: : PUB_INT_STS0-0x4
+[ 1829.310787] WCN BASEstop_marlin [MARLIN_WIFI]
+[ 1829.310853] WCN MEM_PD: mem_pd_mgr mem on/off
+[ 1829.310874] WCN MEM_PD: marlin wifi state:1, subsys 2 power 0
+[ 1829.311377] WCN BOOT: : PUB_INT_STS0-0x24
+[ 1829.311528] WCN MEM_PD: wifi_thread_delete int
+[ 1829.311539] WCN MEM_PD: mem_pd_power_switch
+[ 1829.315031] WCN BOOT: : PUB_INT_STS0-0x4
+[ 1829.322336] WCN MEM_PD: wifi irammem power down
+[ 1829.329447] WCN MEM_PD: wifi drammem power down
+[ 1829.329836] WCN MEM_PD: cp wifi delete thread ok
+[ 1829.329869] WCN BASEmarlin power state:4, subsys: [MARLIN_WIFI] power 0
+[ 1829.329899] WCN BASEwifipa 3v3 0
+[ 1829.334972] WCN BASEmarlin close, need to notify loopcheck
+[ 1829.336369] WCN BASE: stop_loopcheck
+[ 1829.337696] WCN BASEwcn chip start power off!
+[ 1829.339005] WCN SDIO: sdiohal_runtime_put disable device
+[ 1829.340330] WCN BASEwifipa 3v3 0
+[ 1829.346686] WCN BASEmarlin chip en pull down
+[ 1829.347992] WCN BASEmarlin_digital_power_enable D1v2 0
+[ 1829.354345] WCN BASEmarlin_analog_power_enable avdd12 power disable
+[ 1829.355681] WCN MEM_PD: mem_pd_chip_poweroff_deinit
+[ 1829.357132] WCN SDIO: sdiohal_remove remove card successful
+[ 1829.358529] mmc1: card 8800 removed
+[ 1829.359919] WCN SDIO: remove card end
+[ 1829.361285] WCN BASEmarlin power off!
+[ 1829.702333] systemd-journald[428]: Received client request to flush runtime journal.
+[ 1830.498063] systemd-journald[428]: Received client request to relinquish /var/log/journal/88dbe66d63914594a055c762f1919a56 access.
+[ 1830.847231] systemd-shutdown[1]: Syncing filesystems and block devices.
+[ 1832.147810] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[ 1832.157195] systemd-journald[428]: Received SIGTERM from PID 1 (systemd-shutdow).
+[ 1832.195318] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[ 1832.203493] systemd-shutdown[1]: Unmounting file systems.
+[ 1832.205689] (sd-umount)[5383]: Unmounting '/run/credentials/systemd-journald.service'.
+[ 1832.208581] (sd-remount)[5384]: Remounting '/' read-only with options 'errors=remount-ro'.
+[ 1832.281441] EXT4-fs (mmcblk0p3): re-mounted 55031bd1-733e-4e53-8fc8-a4c232d4ddcc ro.
+[ 1832.291169] systemd-shutdown[1]: All filesystems unmounted.
+[ 1832.292164] systemd-shutdown[1]: Deactivating swaps.
+[ 1832.293120] systemd-shutdown[1]: All swaps deactivated.
+[ 1832.294012] systemd-shutdown[1]: Detaching loop devices.
+[ 1832.296757] systemd-shutdown[1]: All loop devices detached.
+[ 1832.297707] systemd-shutdown[1]: Stopping MD devices.
+[ 1832.298808] systemd-shutdown[1]: All MD devices stopped.
+[ 1832.299715] systemd-shutdown[1]: Detaching DM devices.
+[ 1832.300879] systemd-shutdown[1]: All DM devices detached.
+[ 1832.301822] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[ 1832.303922] systemd-shutdown[1]: Syncing filesystems and block devices.
+[ 1832.305141] systemd-shutdown[1]: Powering off.
+[ 1832.336533] WCN BASEmarlin_shutdown start, power_state=0
+[ 1832.337842] WCN SLP_MGR: slp_mgr_death enter
+[ 1832.339109] WCN BASEmarlin_shutdown end
+[ 1832.367845] panel-generic-dsi 20400000.dsi.0: Skipping disable of already disabled panel
+[ 1832.380145] panel-generic-dsi 20400000.dsi.0: Skipping unprepare of already unprepared panel
+[ 1832.382042] kvm: exiting hardware virtualization
+[ 1832.386321] reboot: Power down
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd050]
+[    0.000000] Linux version 7.1.0-rc1-sprd-ums512+ (builder@buildhost) (Android (11349228, +pgo, +bolt, +lto, -mlgo, based on r487747e) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #17 SMP PREEMPT Mon Dec 21 23:20:32 CST 2026
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] Machine model: Jumper EZpad M10
+[    0.000000] efi: UEFI not found.
+[    0.000000] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.000000] Reserved memory: created CMA memory pool at 0x0000000177e00000, size 128 MiB
+[    0.000000] OF: reserved mem: initialized node linux,cma, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000177e00000..0x000000017fdfffff (131072 KiB) map reusable linux,cma
+[    0.000000] OF: reserved mem: 0x0000000087400000..0x00000000877fffff (4096 KiB) nomap non-reusable audio-mem@87400000
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000088000000, size 0 MiB
+[    0.000000] OF: reserved mem: initialized node smem@88000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000088000000..0x000000008803ffff (256 KiB) nomap non-reusable smem@88000000
+[    0.000000] OF: reserved mem: 0x0000000088040000..0x00000000882fffff (2816 KiB) nomap non-reusable pmsys@88040000
+[    0.000000] OF: reserved mem: 0x0000000089000000..0x00000000895fffff (6144 KiB) nomap non-reusable audiodsp-mem@89000000
+[    0.000000] OF: reserved mem: 0x0000000080000000..0x0000000080000fff (4 KiB) nomap non-reusable ddrbist-mem@80000000
+[    0.000000] OF: reserved mem: 0x0000000081ff0000..0x0000000081ffffff (64 KiB) nomap non-reusable rebootescrow@81ff0000
+[    0.000000] OF: reserved mem: 0x0000000087500000..0x00000000877fffff (3072 KiB) nomap non-reusable audio-mem@87500000
+[    0.000000] OF: reserved mem: 0x0000000087800000..0x0000000087ffffff (8192 KiB) nomap non-reusable sipc-mem@87800000
+[    0.000000] OF: reserved mem: 0x0000000088000000..0x0000000088ffffff (16384 KiB) nomap non-reusable sensorhub-mem@88000000
+[    0.000000] OF: reserved mem: 0x0000000089600000..0x000000008defffff (74752 KiB) nomap non-reusable cp-mem@89600000
+[    0.000000] OF: reserved mem: 0x0000000090000000..0x0000000093ffffff (65536 KiB) nomap non-reusable iq-mem@90000000
+[    0.000000] OF: reserved mem: 0x0000000094000000..0x000000009403ffff (256 KiB) nomap non-reusable sml-mem@94000000
+[    0.000000] OF: reserved mem: 0x0000000094060000..0x0000000099ffffff (97920 KiB) nomap non-reusable tos-mem@94040000
+[    0.000000] OF: reserved mem: 0x000000009e000000..0x000000009e8c9fff (9000 KiB) nomap non-reusable framebuffer-region@9e000000
+[    0.000000] OF: reserved mem: 0x000000009e8ca000..0x000000009e9e3fff (1128 KiB) nomap non-reusable logobuffer-tail@9e8ca000
+[    0.000000] OF: reserved mem: 0x00000000efaae000..0x00000000f09adfff (15360 KiB) nomap non-reusable faceid-mem@efaae000
+[    0.000000] OF: reserved mem: 0x00000000f09ae000..0x00000000f40adfff (56320 KiB) nomap non-reusable vdsp-mem@f09ae000
+[    0.000000] OF: reserved mem: 0x00000000fd708000..0x00000000ff561fff (31080 KiB) nomap non-reusable framebuffer-mem@fd708000
+[    0.000000] OF: reserved mem: 0x00000000ff562000..0x00000000fff7ffff (10360 KiB) nomap non-reusable writeback-mem@ff562000
+[    0.000000] OF: reserved mem: 0x00000000fff80000..0x00000000fffbffff (256 KiB) map non-reusable ramoops@fff80000
+[    0.000000] OF: reserved mem: 0x0000000100000000..0x0000000100000fff (4 KiB) nomap non-reusable debug-mem@100000000
+[    0.000000] OF: reserved mem: OVERLAP DETECTED!
+[    0.000000] audio-mem@87400000 (0x0000000087400000--0x0000000087800000) overlaps with audio-mem@87500000 (0x0000000087500000--0x0000000087800000)
+[    0.000000] OF: reserved mem: OVERLAP DETECTED!
+[    0.000000] smem@88000000 (0x0000000088000000--0x0000000088040000) overlaps with sensorhub-mem@88000000 (0x0000000088000000--0x0000000089000000)
+[    0.000000] OF: reserved mem: OVERLAP DETECTED!
+[    0.000000] sensorhub-mem@88000000 (0x0000000088000000--0x0000000089000000) overlaps with pmsys@88040000 (0x0000000088040000--0x0000000088300000)
+[    0.000000] NUMA: Faking a node at [mem 0x0000000080000000-0x000000017fffefff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x177845740-0x177847f3f]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x000000017fffefff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x0000000080000fff]
+[    0.000000]   node   0: [mem 0x0000000080001000-0x0000000081feffff]
+[    0.000000]   node   0: [mem 0x0000000081ff0000-0x0000000081ffffff]
+[    0.000000]   node   0: [mem 0x0000000082000000-0x00000000873fffff]
+[    0.000000]   node   0: [mem 0x0000000087400000-0x000000008defffff]
+[    0.000000]   node   0: [mem 0x000000008df00000-0x000000008fffffff]
+[    0.000000]   node   0: [mem 0x0000000090000000-0x000000009403ffff]
+[    0.000000]   node   0: [mem 0x0000000094040000-0x000000009405ffff]
+[    0.000000]   node   0: [mem 0x0000000094060000-0x0000000099ffffff]
+[    0.000000]   node   0: [mem 0x000000009a000000-0x000000009dffffff]
+[    0.000000]   node   0: [mem 0x000000009e000000-0x000000009e9e3fff]
+[    0.000000]   node   0: [mem 0x000000009e9e4000-0x00000000efaadfff]
+[    0.000000]   node   0: [mem 0x00000000efaae000-0x00000000f40adfff]
+[    0.000000]   node   0: [mem 0x00000000f40ae000-0x00000000fd707fff]
+[    0.000000]   node   0: [mem 0x00000000fd708000-0x00000000fff7ffff]
+[    0.000000]   node   0: [mem 0x00000000fff80000-0x00000000ffffffff]
+[    0.000000]   node   0: [mem 0x0000000100000000-0x0000000100000fff]
+[    0.000000]   node   0: [mem 0x0000000100001000-0x000000017fffefff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000017fffefff]
+[    0.000000] On node 0, zone Normal: 1 pages in unavailable ranges
+[    0.000000] percpu: Embedded 26 pages/cpu s66072 r8192 d32232 u106496
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: Virtualization Host Extensions
+[    0.000000] CPU features: detected: Qualcomm erratum 1009, or ARM erratum 1286807, 2441009
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=tty0 console=ttyGS0,115200 console=ttyS1,115200n8 loglevel=7 log_buf_len=8M root=PARTUUID=6e7a4d2c-1b3f-4a5e-9c8d-0f1e2d3c4b5a rootwait rw
+[    0.000000] printk: log buffer data + meta data: 8388608 + 29360128 = 37748736 bytes
+[    0.000000] printk: early log buf free: 124344(94%)
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000f9708000-0x00000000fd708000] (64MB)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1048575
+[    0.000000] Policy zone: Normal
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[missed 86478 bytes]
+[    7.385324] systemd[1]: Queued start job for default target graphical.target.
+[    7.407421] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[    7.410945] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    7.414194] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[    7.417029] systemd[1]: Created slice user.slice - User and Session Slice.
+[    7.419309] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    7.421547] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    7.423788] systemd[1]: proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point skipped, unmet condition check ConditionPathExists=/proc/sys/fs/binfmt_misc
+[    7.425229] systemd[1]: Expecting device dev-ttyGS0.device - /dev/ttyGS0...
+[    7.426742] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[    7.428230] systemd[1]: Reached target slices.target - Slice Units.
+[    7.429712] systemd[1]: Reached target swap.target - Swaps.
+[    7.439744] systemd[1]: Listening on rpcbind.socket - RPCbind Server Activation Socket.
+[    7.441708] systemd[1]: Listening on syslog.socket - Syslog Socket.
+[    7.454520] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    7.457122] systemd[1]: Listening on systemd-initctl.socket - init
+[missed 2546 bytes]
+[    7.537017] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    7.540508] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    7.544251] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    7.549394] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    7.555573] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[    7.558703] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[    7.561836] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[    7.564815] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[    7.568781] systemd[1]: fake-hwclock-load.service: Deactivated successfully.
+[    7.570470] systemd[1]: Finished fake-hwclock-load.service - Restore the current clock.
+[    7.574613] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    7.576524] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[    7.580221] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    7.582093] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[    7.585457] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    7.587249] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    7.590447] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    7.592223] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[    7.595556] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    7.598858] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    7.604483] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[    7.610915] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[    7.615010] systemd[1]: systemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathIsReadWrite=!/
+[    7.620327] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    7.655908] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    7.663591] systemd[1]: Finished keyboard-setup.service - Set the console keyboard layout.
+[    7.668292] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    7.672231] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[    7.676194] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[    7.703920] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    7.708752] systemd[1]: Starting armbian-console-loglevel.service - Armbian console log level from kernel command line...
+[    7.753698] systemd[1]: Finished armbian-console-loglevel.service - Armbian console log level from kernel command line.
+[    7.817842] systemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[    7.879734] WCN SDIO: sdiohal_remove remove card successful
+[    7.879814] WCN SDIO: remove card end
+[    7.881810] mmc1: card 8800 removed
+[    7.882970] WCN BASEmarlin power off!
+[    7.886038] WCN BASEmarlin_subsys_init start
+[    7.892468] WCN BUS: [+]bus_chn_init(22, 0)
+[    7.893785] WCN BUS: [-]bus_chn_init(22)
+[    7.895037] WCN BUS: [+]bus_chn_init(23, 0)
+[    7.896287] WCN BUS: [-]bus_chn_init(23)
+[    7.897523] WCN BUS: [+]bus_chn_init(24, 0)
+[    7.898757] WCN BUS: [-]bus_chn_init(24)
+[    7.899989] WCN BUS: [+]bus_chn_init(8, 0)
+[    7.901232] WCN BUS: [-]bus_chn_init(8)
+[    7.902456] WCN BUS: [+]bus_chn_init(10, 0)
+[    7.903682] WCN BUS: [-]bus_chn_init(10)
+[    7.904884] WCN BASEstart_marlin [MARLIN_WIFI]
+[    7.906076] WCN BASEmarlin power state:0, subsys: [MARLIN_WIFI] power 1
+[    7.907274] WCN BASEno module to power on, start to power on
+[    7.908483] WCN BASEavdd18_dcxo set 1v8
+[    7.909665] WCN BASEavdd18_dcxo power enable
+[    7.910858] WCN BASEmarlin marlin_clk_enable successfully!
+[    7.912031] WCN BASEmarlin_digital_power_enable D1v2 1
+[    7.915207] WCN BASEmarlin chip en pull up
+[    7.926384] WCN BASEmarlin_analog_power_enable avdd12 set 1.2v
+[    7.927553] WCN BASEmarlin_analog_power_enable avdd12 power enable
+[    7.928786] WCN BASEwifipa 3v3 1
+[    7.934952] WCN SDIO: sdiohal_scan_card
+[    7.988845] mmc1: new UHS-I speed SDR104 SDIO card at address 8800
+[    7.990826] WCN SDIO: sdiohal_probe func num is 1!!!
+[    7.990909] WCN SDIO: enable sdio func1 ok
+[    7.994384] WCN SDIO: reg_value: 0x0
+[    7.996463] WCN SDIO: reg_value: 0x0
+[    7.998131] WCN BASEmarlin_scan_finish!
+[    7.998140] WCN SDIO: scan end
+[    7.999688] WCN SDIO: sdiohal_probe scaffcard successful! nodify callback:00000000dac2709c
+[    8.000744] WCN MEM_PD: mem_pd_chip_poweroff_deinit
+[    8.000747] WCN BASExtal 26m clk type:TSX mode:BUFFER
+[    8.000750] WCN BASEonly marlin start to download
+[    8.271334] EXT4-fs (mmcblk0p3): re-mounted 55031bd1-733e-4e53-8fc8-a4c232d4ddcc.
+[    8.276697] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[    8.289340] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[    8.293965] systemd[1]: Starting systemd-pstore.service - Platform Persistent Storage Archival...
+[    8.300580] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[    8.304456] systemd[1]: systemd-sysusers.service - Create System Users skipped, no trigger condition checks were met.
+[    8.312800] systemd[1]: Starting systemd-resolved.service - Network Name Resolution...
+[    8.329516] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[    8.333255] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    8.373257] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[    8.377798] systemd[1]: Finished systemd-pstore.service - Platform Persistent Storage Archival.
+[    8.382493] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[    8.386294] systemd[1]: first-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+[    8.387972] systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[    8.396620] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[    8.518723] systemd[1]: Started systemd-resolved.service - Network Name Resolution.
+[    8.522280] systemd[1]: Reached target nss-lookup.target - Host and Network Name Lookups.
+[    8.558866] systemd[1]: Mounting tmp.mount - /tmp...
+[    8.569803] systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[    8.600645] systemd[1]: Mounted tmp.mount - /tmp.
+[    8.603414] systemd[1]: Reached target local-fs.target - Local File Systems.
+[    8.608767] systemd[1]: Listening on systemd-sysext.socket - System Extension Image Management.
+[    8.613887] systemd[1]: Starting armbian-zram-config.service - Armbian ZRAM config...
+[    8.622325] systemd[1]: Starting console-setup.service - Set console font and keymap...
+[    8.629542] systemd[1]: Starting plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data...
+[    8.634898] systemd[1]: systemd-binfmt.service - Set Up Additional Binary Formats skipped, unmet condition check ConditionPathIsMountPoint=/proc/sys/fs/binfmt_misc
+[    8.638493] systemd[1]: systemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/machine-id
+[    8.687778] systemd[1]: Finished console-setup.service - Set console font and keymap.
+[    8.694525] systemd[1]: Finished plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data.
+[    8.705422] systemd[1]: Found device dev-ttyGS0.device - /dev/ttyGS0.
+[    8.749208] systemd[1]: Finished armbian-zram-config.service - Armbian ZRAM config.
+[    9.031680] cfg80211: failed to load regulatory.db
+[    9.209692] [ASoC: VBC ] vbc_mdg_put: 523:vbc_mdg_put VBC_MDG_DAC0_DSP mute:00, step:00
+[    9.235208] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=16
+[    9.236919] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.251188] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.252887] [Audio:SIPC] aud_send_cmd in,cmd =9 id:1 ret-value:0
+[    9.254503] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x1, value1: 0xffffffff,
+[    9.254509] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.263186] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.275205] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.276926] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x1, value1: 0xffffffff,
+[    9.276935] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.291199] [Audio:SIPC] aud_send_cmd out,cmd =9 id:1 ret-value:0,repeat_count=1
+[    9.292994] [ASoC: VBC ] vbc_mdg_put: 523:vbc_mdg_put VBC_MDG_DAC1_DSP mute:00, step:00
+[    9.307196] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=16
+[    9.308872] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.317683] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.321370] [Audio:SIPC] aud_send_cmd in,cmd =9 id:1 ret-value:0
+[    9.323504] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x1, value1: 0xffffffff,
+[    9.323518] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.326787] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.328484] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.330063] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x1, value1: 0xffffffff,
+[    9.330071] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.333068] [Audio:SIPC] aud_send_cmd out,cmd =9 id:1 ret-value:0,repeat_count=1
+[    9.334680] [ASoC: VBC ] vbc_mdg_put: 523:vbc_mdg_put VBC_MDG_AP01 mute:00, step:00
+[    9.336269] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=16
+[    9.337784] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.339371] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.340895] [Audio:SIPC] aud_send_cmd in,cmd =9 id:1 ret-value:0
+[    9.342431] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x1, value1: 0xffffffff,
+[    9.342438] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.345467] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.346997] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.348574] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x1, value1: 0xffffffff,
+[    9.348581] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.351719] [Audio:SIPC] aud_send_cmd out,cmd =9 id:1 ret-value:0,repeat_count=1
+[    9.353408] [ASoC: VBC ] vbc_mdg_put: 523:vbc_mdg_put VBC_MDG_AP23 mute:00, step:00
+[    9.355047] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=16
+[    9.356688] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.358460] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.360204] [Audio:SIPC] aud_send_cmd in,cmd =9 id:1 ret-value:0
+[    9.361368] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x1, value1: 0xffffffff,
+[    9.361372] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.363598] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.364934] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.366142] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x1, value1: 0xffffffff,
+[    9.366148] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.369098] [Audio:SIPC] aud_send_cmd out,cmd =9 id:1 ret-value:0,repeat_count=1
+[    9.370342] [ASoC: VBC ] vbc_src_put: 586:vbc_src_put VBC_SRC_DAC0, src_fs=0
+[    9.371516] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=8
+[    9.372885] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.374046] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.375125] [Audio:SIPC] aud_send_cmd in,cmd =9 id:2 ret-value:0
+[    9.376229] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.376233] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.378420] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.379543] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.380641] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.380644] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.382804] [Audio:SIPC] aud_send_cmd out,cmd =9 id:2 ret-value:0,repeat_count=1
+[    9.383979] [ASoC: VBC ] vbc_src_put: 586:vbc_src_put VBC_SRC_DAC1, src_fs=0
+[    9.385090] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=8
+[    9.386183] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.387275] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.388379] [Audio:SIPC] aud_send_cmd in,cmd =9 id:2 ret-value:0
+[    9.389439] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.389442] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.389444] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.389451] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.394160] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.394166] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.396284] [Audio:SIPC] aud_send_cmd out,cmd =9 id:2 ret-value:0,repeat_count=1
+[    9.397387] [ASoC: VBC ] vbc_src_put: 586:vbc_src_put VBC_SRC_ADC0, src_fs=0
+[    9.398435] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=8
+[    9.399491] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.399494] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.399496] [Audio:SIPC] aud_send_cmd in,cmd =9 id:2 ret-value:0
+[    9.399498] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399500] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.399501] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.399506] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.399542] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399544] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.399546] [Audio:SIPC] aud_send_cmd out,cmd =9 id:2 ret-value:0,repeat_count=1
+[    9.399566] [ASoC: VBC ] vbc_src_put: 586:vbc_src_put VBC_SRC_ADC1, src_fs=0
+[    9.399569] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=8
+[    9.399571] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.399573] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.399574] [Audio:SIPC] aud_send_cmd in,cmd =9 id:2 ret-value:0
+[    9.399576] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399577] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.399579] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.399582] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.399642] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399649] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.399652] [Audio:SIPC] aud_send_cmd out,cmd =9 id:2 ret-value:0,repeat_count=1
+[    9.399691] [ASoC: VBC ] vbc_src_put: 586:vbc_src_put VBC_SRC_ADC2, src_fs=0
+[    9.399696] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=8
+[    9.399700] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.399702] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.399700] sprd-drm-drv display-subsystem: [drm] LAYDUMP[5] idx=0 base=90000000 size=078004b0 pitch=1200 fmt=00000030 num_planes=1
+[    9.399705] [Audio:SIPC] aud_send_cmd in,cmd =9 id:2 ret-value:0
+[    9.399709] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399712] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.399714] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.399720] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.399751] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399754] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.399756] [Audio:SIPC] aud_send_cmd out,cmd =9 id:2 ret-value:0,repeat_count=1
+[    9.399771] [ASoC: VBC ] vbc_src_put: 586:vbc_src_put VBC_SRC_ADC3, src_fs=0
+[    9.399775] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=8
+[    9.399777] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.399778] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.399780] [Audio:SIPC] aud_send_cmd in,cmd =9 id:2 ret-value:0
+[    9.399781] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399783] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.399785] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.399791] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.399819] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399821] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.399823] [Audio:SIPC] aud_send_cmd out,cmd =9 id:2 ret-value:0,repeat_count=1
+[    9.399835] [ASoC: VBC ] vbc_src_put: 586:vbc_src_put VBC_SRC_BT_DAC, src_fs=0
+[    9.399837] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=8
+[    9.399838] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.399840] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.399841] [Audio:SIPC] aud_send_cmd in,cmd =9 id:2 ret-value:0
+[    9.399842] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399844] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.399845] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.399848] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.399875] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399877] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.399879] [Audio:SIPC] aud_send_cmd out,cmd =9 id:2 ret-value:0,repeat_count=1
+[    9.399888] [ASoC: VBC ] vbc_src_put: 586:vbc_src_put VBC_SRC_BT_ADC, src_fs=0
+[    9.399890] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=8
+[    9.399892] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.399893] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.399894] [Audio:SIPC] aud_send_cmd in,cmd =9 id:2 ret-value:0
+[    9.399896] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399897] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.399899] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.399903] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.399930] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399932] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.399933] [Audio:SIPC] aud_send_cmd out,cmd =9 id:2 ret-value:0,repeat_count=1
+[    9.399943] [ASoC: VBC ] vbc_src_put: 586:vbc_src_put VBC_SRC_FM, src_fs=0
+[    9.399945] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=8
+[    9.399947] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.399948] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.399949] [Audio:SIPC] aud_send_cmd in,cmd =9 id:2 ret-value:0
+[    9.399951] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399952] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.399954] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.399960] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.399991] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x2, value1: 0xffffffff,
+[    9.399993] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.399995] [Audio:SIPC] aud_send_cmd out,cmd =9 id:2 ret-value:0,repeat_count=1
+[    9.400020] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=16
+[    9.400022] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.400023] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.400024] [Audio:SIPC] aud_send_cmd in,cmd =9 id:3 ret-value:0
+[    9.400026] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x3, value1: 0xffffffff,
+[    9.400027] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.400029] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.400033] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.400067] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x3, value1: 0xffffffff,
+[    9.400068] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.400070] [Audio:SIPC] aud_send_cmd out,cmd =9 id:3 ret-value:0,repeat_count=1
+[    9.400072] [ASoC: VBC ] vbc_dg_put: 657:vbc_dg_put VBC_DG_DAC0 l:00 r:00
+[    9.400086] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=16
+[    9.400088] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[    9.400089] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[    9.400091] [Audio:SIPC] aud_send_cmd in,cmd =9 id:3 ret-value:0
+[    9.400092] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x3, value1: 0xffffffff,
+[    9.400094] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[    9.400095] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[    9.400098] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[    9.400125] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x3, value1: 0xffffffff,
+[    9.400126] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[    9.400128] [Audio:SIPC] aud_send_cmd out,cmd =9 id:3 ret-value:0,repeat_count=1
+[    9.400129] [ASoC: VBC ] vbc_dg_put: 657:vbc_dg_put VBC_DG_DAC1 l:00 r:00
+[    9.400144] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc0820ad000, tx_len=16
+
+[   0.36s] sent poweroff via serial
+[   5.69s] serial read error / power down at 5.7s: [Errno 6] Device not configured
+[  34.62s] serial node reappeared at 34.6s
+[  34.62s] boot text seen again at 34.6s (reappear 34.6s)
+[  36.62s] done: down=5.6933369636535645 up=34.6162211894989 booted=True

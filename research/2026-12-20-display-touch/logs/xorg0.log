@@ -1,0 +1,183 @@
+[   141.269] 
+X.Org X Server 1.21.1.16
+X Protocol Version 11, Revision 0
+[   141.269] Current Operating System: Linux ezpad-m10 7.1.0-rc1-sprd-ums512+ #6 SMP PREEMPT Sun Dec 20 16:02:41 CST 2026 aarch64
+[   141.269] Kernel command line: console=tty0 console=ttyGS0,115200 console=ttyS1,115200n8 loglevel=7 root=PARTUUID=6e7a4d2c-1b3f-4a5e-9c8d-0f1e2d3c4b5a rootwait rw
+[   141.269] xorg-server 2:21.1.16-1.3+deb13u4 (https://www.debian.org/support) 
+[   141.269] Current version of pixman: 0.44.0
+[   141.269] 	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+[   141.269] Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[   141.269] (==) Log file: "/var/log/Xorg.0.log", Time: Fri Nov 20 19:17:20 2026
+[   141.273] (==) Using config directory: "/etc/X11/xorg.conf.d"
+[   141.273] (==) Using system config directory "/usr/share/X11/xorg.conf.d"
+[   141.276] (==) No Layout section.  Using the first Screen section.
+[   141.276] (==) No screen section available. Using defaults.
+[   141.276] (**) |-->Screen "Default Screen Section" (0)
+[   141.276] (**) |   |-->Monitor "<default monitor>"
+[   141.280] (==) No monitor specified for screen "Default Screen Section".
+	Using a default monitor configuration.
+[   141.280] (**) Allowing byte-swapped clients
+[   141.280] (==) Automatically adding devices
+[   141.280] (==) Automatically enabling devices
+[   141.280] (==) Automatically adding GPU devices
+[   141.280] (==) Automatically binding GPU devices
+[   141.283] (==) Max clients allowed: 256, resource mask: 0x1fffff
+[   141.287] (WW) The directory "/usr/share/fonts/X11/misc" does not exist.
+
+[   141.288] (WW) The directory "/usr/share/fonts/X11/cyrillic" does not exist.
+[   141.288] 	Entry deleted from font path.
+[   141.288] (WW) The directory "/usr/share/fonts/X11/100dpi/" does not exist.
+[   141.288] 	Entry deleted from font path.
+[   141.288] (WW) The directory "/usr/share/fonts/X11/75dpi/" does not exist.
+[   141.288] 	Entry deleted from font path.
+[   141.293] (WW) The directory "/usr/share/fonts/X11/100dpi" does not exist.
+[   141.293] 	Entry deleted from font path.
+[   141.293] (WW) The directory "/usr/share/fonts/X11/75dpi" does not exist.
+[   141.293] 	Entry deleted from font path.
+[   141.293] (==) FontPath set to:
+	/usr/share/fonts/X11/Type1,
+	built-ins
+[   141.293] (==) ModulePath set to "/usr/lib/xorg/modules"
+[   141.293] (II) The server relies on udev to provide the list of input devices.
+	If no devices become available, reconfigure udev or disable AutoAddDevices.
+[   141.293] (II) Loader magic: 0x55646e0ef0
+[   141.293] (II) Module ABI versions:
+[   141.293] 	X.Org ANSI C Emulation: 0.4
+[   141.293] 	X.Org Video Driver: 25.2
+[   141.293] 	X.Org XInput driver : 24.4
+[   141.293] 	X.Org Server Extension : 10.0
+[   141.296] (++) using VT number 7
+
+[   141.296] (II) systemd-logind: logind integration requires -keeptty and -keeptty was not provided, disabling logind integration
+[   141.297] (II) xfree86: Adding drm device (/dev/dri/card0)
+[   141.297] (II) Platform probe for /sys/devices/platform/display-subsystem/drm/card0
+[   141.351] (II) no primary bus or device found
+[   141.351] 	falling back to /sys/devices/platform/display-subsystem/drm/card0
+[   141.351] (II) LoadModule: "glx"
+[   141.354] (II) Loading /usr/lib/xorg/modules/extensions/libglx.so
+[   141.390] (II) Module glx: vendor="X.Org Foundation"
+[   141.390] 	compiled for 1.21.1.16, module version = 1.0.0
+[   141.390] 	ABI class: X.Org Server Extension, version 10.0
+[   141.390] (==) Matched modesetting as autoconfigured driver 0
+[   141.390] (==) Matched fbdev as autoconfigured driver 1
+[   141.390] (==) Assigned the driver to the xf86ConfigLayout
+[   141.390] (II) LoadModule: "modesetting"
+[   141.395] (II) Loading /usr/lib/xorg/modules/drivers/modesetting_drv.so
+[   141.403] (II) Module modesetting: vendor="X.Org Foundation"
+[   141.403] 	compiled for 1.21.1.16, module version = 1.21.1
+[   141.403] 	Module class: X.Org Video Driver
+[   141.403] 	ABI class: X.Org Video Driver, version 25.2
+[   141.403] (II) LoadModule: "fbdev"
+[   141.403] (II) Loading /usr/lib/xorg/modules/drivers/fbdev_drv.so
+[   141.407] (II) Module fbdev: vendor="X.Org Foundation"
+[   141.407] 	compiled for 1.21.1.16, module version = 0.5.0
+[   141.407] 	Module class: X.Org Video Driver
+[   141.407] 	ABI class: X.Org Video Driver, version 25.2
+[   141.407] (II) modesetting: Driver for Modesetting Kernel Drivers: kms
+[   141.407] (II) FBDEV: driver for framebuffer: fbdev
+[   141.623] (II) modeset(0): using drv /dev/dri/card0
+[   141.623] (WW) Falling back to old probe method for fbdev
+[   141.623] (II) Loading sub module "fbdevhw"
+[   141.623] (II) LoadModule: "fbdevhw"
+[   141.623] (II) Loading /usr/lib/xorg/modules/libfbdevhw.so
+[   141.626] (II) Module fbdevhw: vendor="X.Org Foundation"
+[   141.626] 	compiled for 1.21.1.16, module version = 0.0.2
+[   141.626] 	ABI class: X.Org Video Driver, version 25.2
+[   141.626] (WW) VGA arbiter: cannot open kernel arbiter, no multi-card support
+[   141.627] (II) modeset(0): Creating default Display subsection in Screen section
+	"Default Screen Section" for depth/fbbpp 24/32
+[   141.627] (==) modeset(0): Depth 24, (==) framebuffer bpp 32
+[   141.627] (==) modeset(0): RGB weight 888
+[   141.627] (==) modeset(0): Default visual is TrueColor
+[   141.627] (II) Loading sub module "glamoregl"
+[   141.627] (II) LoadModule: "glamoregl"
+[   141.627] (II) Loading /usr/lib/xorg/modules/libglamoregl.so
+[   141.643] (II) Module glamoregl: vendor="X.Org Foundation"
+[   141.643] 	compiled for 1.21.1.16, module version = 1.0.1
+[   141.643] 	ABI class: X.Org ANSI C Emulation, version 0.4
+[   143.375] (II) modeset(0): Refusing to try glamor on llvmpipe
+[   143.383] (II) modeset(0): glamor initialization failed
+[   143.383] (II) modeset(0): ShadowFB: preferred NO, enabled NO
+[   143.384] (II) modeset(0): Output DSI-1 has no monitor section
+[   143.384] (II) modeset(0): EDID for output DSI-1
+[   143.384] (II) modeset(0): Printing probed modes for output DSI-1
+[   143.384] (II) modeset(0): Modeline "1200x1920"x58.9  153.60  1200 1280 1290 1330  1920 1940 1944 1961 +hsync +vsync (115.5 kHz eP)
+[   143.384] (II) modeset(0): Output DSI-1 connected
+[   143.384] (II) modeset(0): Using exact sizes for initial modes
+[   143.384] (II) modeset(0): Output DSI-1 using initial mode 1200x1920 +0+0
+[   143.384] (==) modeset(0): Using gamma correction (1.0, 1.0, 1.0)
+[   143.384] (==) modeset(0): DPI set to (96, 96)
+[   143.384] (II) Loading sub module "fb"
+[   143.384] (II) LoadModule: "fb"
+[   143.384] (II) Module "fb" already built-in
+[   143.384] (II) UnloadModule: "fbdev"
+[   143.384] (II) Unloading fbdev
+[   143.385] (II) UnloadSubModule: "fbdevhw"
+[   143.385] (II) Unloading fbdevhw
+[   143.399] (==) modeset(0): Backing store enabled
+[   143.399] (==) modeset(0): Silken mouse enabled
+[   143.525] (II) modeset(0): Initializing kms color map for depth 24, 8 bpc.
+[   143.525] (==) modeset(0): DPMS enabled
+[   143.525] (II) Initializing extension Generic Event Extension
+[   143.525] (II) Initializing extension SHAPE
+[   143.526] (II) Initializing extension MIT-SHM
+[   143.526] (II) Initializing extension XInputExtension
+[   143.537] (II) Initializing extension XTEST
+[   143.538] (II) Initializing extension BIG-REQUESTS
+[   143.538] (II) Initializing extension SYNC
+[   143.538] (II) Initializing extension XKEYBOARD
+[   143.539] (II) Initializing extension XC-MISC
+[   143.539] (II) Initializing extension SECURITY
+[   143.539] (II) Initializing extension XFIXES
+[   143.540] (II) Initializing extension RENDER
+[   143.540] (II) Initializing extension RANDR
+[   143.541] (II) Initializing extension COMPOSITE
+[   143.541] (II) Initializing extension DAMAGE
+[   143.542] (II) Initializing extension MIT-SCREEN-SAVER
+[   143.542] (II) Initializing extension DOUBLE-BUFFER
+[   143.542] (II) Initializing extension RECORD
+[   143.543] (II) Initializing extension DPMS
+[   143.543] (II) Initializing extension Present
+[   143.543] (II) Initializing extension DRI3
+[   143.543] (II) Initializing extension X-Resource
+[   143.544] (II) Initializing extension XVideo
+[   143.544] (II) Initializing extension XVideo-MotionCompensation
+[   143.544] (II) Initializing extension SELinux
+[   143.544] (II) SELinux: Disabled on system
+[   143.544] (II) Initializing extension GLX
+[   143.545] (II) AIGLX: Screen 0 is not DRI2 capable
+[   143.553] (II) IGLX: Loaded and initialized swrast
+[   143.553] (II) GLX: Initialized DRISWRAST GL provider for screen 0
+[   143.553] (II) Initializing extension XFree86-VidModeExtension
+[   143.554] (II) Initializing extension XFree86-DGA
+[   143.554] (II) Initializing extension XFree86-DRI
+[   143.554] (II) Initializing extension DRI2
+[   143.556] (II) modeset(0): Damage tracking initialized
+[   143.556] (II) modeset(0): Setting screen physical size to 317 x 508
+[   143.663] (II) config/udev: Adding input device gpio-keys (/dev/input/event1)
+[   143.664] (**) gpio-keys: Applying InputClass "libinput keyboard catchall"
+[   143.664] (II) LoadModule: "libinput"
+[   143.664] (II) Loading /usr/lib/xorg/modules/input/libinput_drv.so
+[   143.671] (II) Module libinput: vendor="X.Org Foundation"
+[   143.672] 	compiled for 1.21.1.15, module version = 1.5.0
+[   143.672] 	Module class: X.Org XInput Driver
+[   143.672] 	ABI class: X.Org XInput driver, version 24.4
+[   143.672] (II) Using input driver 'libinput' for 'gpio-keys'
+[   143.672] (**) gpio-keys: always reports core events
+[   143.672] (**) Option "Device" "/dev/input/event1"
+[   143.700] (II) event1  - gpio-keys: is tagged by udev as: Keyboard
+[   143.700] (II) event1  - gpio-keys: device is a keyboard
+[   143.700] (II) event1  - gpio-keys: device removed
+[   143.728] (**) Option "config_info" "udev:/sys/devices/platform/gpio-keys/input/input2/event1"
+[   143.728] (II) XINPUT: Adding extended input device "gpio-keys" (type: KEYBOARD, id 6)
+[   143.728] (**) Option "xkb_model" "pc105"
+[   143.728] (**) Option "xkb_layout" "us"
+[   143.731] (II) event1  - gpio-keys: is tagged by udev as: Keyboard
+[   143.731] (II) event1  - gpio-keys: device is a keyboard
+[   143.733] (II) config/udev: Adding input device sc27xx:vibrator (/dev/input/event0)
+[   143.733] (II) No input driver specified, ignoring this device.
+[   143.733] (II) This device may have been added with another device file.
+[   143.752] (II) modeset(0): Disabling kernel dirty updates, not required.

@@ -1,0 +1,90 @@
+diff --git a/drivers/net/wireless/unisoc/cmd.c b/drivers/net/wireless/unisoc/cmd.c
+index 4d2162712643..acb1a96e282e 100644
+--- a/drivers/net/wireless/unisoc/cmd.c
++++ b/drivers/net/wireless/unisoc/cmd.c
+@@ -1218,6 +1218,7 @@ static void sc23xx_handle_connect(struct sc23xx_vif *vif, struct sk_buff *skb)
+ 			cfg80211_connect_result(vif->wdev.netdev, vif->bssid,
+ 						NULL, 0, NULL, 0, status_code,
+ 						GFP_KERNEL);
++			schedule_delayed_work(&vif->reset_work, 0);
+ 		} else if (vif->state == SC23XX_STATE_CONNECTED) {
+ 			cfg80211_disconnected(vif->wdev.netdev, status_code,
+ 					      NULL, 0, false, GFP_KERNEL);
+diff --git a/drivers/net/wireless/unisoc/main.c b/drivers/net/wireless/unisoc/main.c
+index 035b66d59a67..f14e46b139ad 100644
+--- a/drivers/net/wireless/unisoc/main.c
++++ b/drivers/net/wireless/unisoc/main.c
+@@ -252,6 +252,7 @@ static int sc23xx_del_virtual_intf(struct wiphy *wiphy, struct wireless_dev *wde
+ 	synchronize_srcu(&sdev->vif_srcu);
+ 
+ 	cancel_work_sync(&vif->mc_work);
++	cancel_delayed_work_sync(&vif->reset_work);
+ 
+ 	cfg80211_unregister_wdev(wdev);
+ 
+@@ -700,6 +701,7 @@ void sc23xx_unregister_device(struct sc23xx_dev *sdev)
+ 		mutex_unlock(&sdev->vif_lock);
+ 		if (vif) {
+ 			synchronize_srcu(&sdev->vif_srcu);
++			cancel_delayed_work_sync(&vif->reset_work);
+ 			cfg80211_unregister_wdev(&vif->wdev);
+ 		}
+ 	}
+diff --git a/drivers/net/wireless/unisoc/vif.c b/drivers/net/wireless/unisoc/vif.c
+index 4cd024a5fd6e..1cd157b31259 100644
+--- a/drivers/net/wireless/unisoc/vif.c
++++ b/drivers/net/wireless/unisoc/vif.c
+@@ -149,6 +149,33 @@ static int sc23xx_close(struct net_device *ndev)
+ 	return 0;
+ }
+ 
++/*
++ * After some failed connects the firmware keeps rejecting every new one
++ * (status 16, auth timeout) until the interface is closed and opened again,
++ * e.g. when it missed a close. Do what "ip link set wlan0 down; up" does, so
++ * the supplicant's next attempt starts from a clean firmware state.
++ * trylock: del_virtual_intf cancels this work with RTNL held.
++ */
++static void sc23xx_reset_work(struct work_struct *work)
++{
++	struct sc23xx_vif *vif = container_of(to_delayed_work(work),
++					      struct sc23xx_vif, reset_work);
++	struct net_device *ndev = vif->wdev.netdev;
++
++	if (!rtnl_trylock()) {
++		schedule_delayed_work(&vif->reset_work, msecs_to_jiffies(10));
++		return;
++	}
++
++	if (netif_running(ndev)) {
++		netdev_info(ndev, "connect rejected by firmware, reopening\n");
++		dev_close(ndev);
++		dev_open(ndev, NULL);
++	}
++
++	rtnl_unlock();
++}
++
+ static void sc23xx_multicast_work(struct work_struct *work)
+ {
+ 	struct sc23xx_vif *vif = container_of(work, struct sc23xx_vif, mc_work);
+@@ -249,6 +276,7 @@ struct sc23xx_vif *sc23xx_vif_new(struct sc23xx_dev *sdev, const char *name,
+ 	vif->sdev = sdev;
+ 
+ 	INIT_WORK(&vif->mc_work, sc23xx_multicast_work);
++	INIT_DELAYED_WORK(&vif->reset_work, sc23xx_reset_work);
+ 
+ 	ret = sc23xx_iftype_to_mode(iftype, &vif->mode, &vif->idx);
+ 	if (ret)
+diff --git a/drivers/net/wireless/unisoc/vif.h b/drivers/net/wireless/unisoc/vif.h
+index a48de06f1103..ecb6af6a82df 100644
+--- a/drivers/net/wireless/unisoc/vif.h
++++ b/drivers/net/wireless/unisoc/vif.h
+@@ -46,6 +46,7 @@ struct sc23xx_vif {
+ 	struct mutex scan_lock;
+ 
+ 	struct work_struct mc_work;
++	struct delayed_work reset_work;
+ 
+ 	enum sc23xx_connect_state state;
+ 	u8 bssid[ETH_ALEN];

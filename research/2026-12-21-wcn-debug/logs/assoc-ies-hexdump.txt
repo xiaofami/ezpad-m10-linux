@@ -1,0 +1,66 @@
+wpa_cli -i wlan0 log_level MSGDUMP 2>&1; nmcli -w 12 device wi 
+fi connect <ssid> password ezpad_wrongpw_test ifname wlan0 2>&1 | tail -2; sleep 
+ 1; journalctl -b --no-pager 2>/dev/null | grep -iE "Assoc IEs|Associate.*IE|RSN 
+ IE|assoc request|extra IEs" -A3 | tail -30; nmcli connection delete <ssid> 2>&1 
+
+OK
+[  121.917435] sc23xx-wlan-sdio sprd-marlin3:wlan wlan0: connect rejected by firmware, reopening
+[  121.918624] WCN SLP_MGR: forbid slp module-0x1
+[  121.923628] WCN BASEstop_marlin [MARLIN_WIFI]
+[  121.923681] WCN MEM_PD: mem_pd_mgr mem on/off
+[  121.923700] WCN MEM_PD: marlin wifi state:1, subsys 2 power 0
+[  121.924050] WCN BOOT: : PUB_INT_STS0-0x24
+[  121.924321] WCN MEM_PD: wifi_thread_delete int
+[  121.924337] WCN MEM_PD: mem_pd_power_switch
+[  121.927975] WCN BOOT: : PUB_INT_STS0-0x4
+[  121.928071] WCN SLP_MGR: forbid slp module-0x20
+[  121.931619] WCN SLP_MGR: forbid slp module-0x10
+[  121.935301] WCN MEM_PD: wifi irammem power down
+[  121.935542] WCN SLP_MGR: forbid slp module-0x20
+[  121.939026] WCN SLP_MGR: forbid slp module-0x10
+[  121.942577] WCN MEM_PD: wifi drammem power down
+[  121.942986] WCN SLP_MGR: forbid slp module-0x10
+[  121.946504] WCN MEM_PD: cp wifi delete thread ok
+[  121.946535] WCN BASEmarlin power state:5, subsys: [MARLIN_WIFI] power 0
+[  121.946558] WCN BASEcan not power off, other module is on
+[  121.946576] WCN BASEonly one module open, need to notify loopcheck
+[  121.946804] WCN BASEstart_marlin [MARLIN_WIFI]
+[  121.946830] WCN BASEmarlin power state:1, subsys: [MARLIN_WIFI] power 1
+[  121.946850] WCN BASEmarlin have open, GNSS is closed
+[  121.946869] WCN MEM_PD: mem_pd_mgr mem on/off
+[  121.946886] WCN MEM_PD: marlin wifi state:0, subsys 2 power 1
+[  121.946906] WCN MEM_PD: mem_pd_power_switch
+[  121.950463] WCN SLP_MGR: forbid slp module-0x20
+[  121.954181] WCN SLP_MGR: forbid slp module-0x10
+[  121.957867] WCN MEM_PD: wifi irammem power on
+[  121.961595] WCN SLP_MGR: forbid slp module-0x10
+[  121.965276] WCN MEM_PD: wifi drammem power on
+[  121.968961] WCN MEM_PD: mem_pd_download_mem_bin
+[  121.968991] WCN MEM_PD: mem_pd_download_mem_bin, wifi mem download ok
+[  122.002793] WCN MEM_PD: inform_cp_wifi_download
+[  122.006676] WCN BOOT: : PUB_INT_STS0-0x8
+[  122.006769] WCN MEM_PD:  wifi_open int from cp
+[  122.006812] WCN MEM_PD: cp wifi creat thread ok
+[  122.009894] WCN BOOT: : PUB_INT_STS0-0x4
+Error: Timeout 12 sec expired.
+Nov 21 08:47:23 ezpad-m10 wpa_supplicant[1129]: nl80211: Scan extra IEs - hexdump(len=24): 7f 0b 00 00 0a 02 00 40 40 00 00 01 20 72 00 dd 07 50 6f 9a 16 03 01 03
+Nov 21 08:47:23 ezpad-m10 wpa_supplicant[1129]: Scan requested (ret=0) - scan timeout 30 seconds
+Nov 21 08:47:23 ezpad-m10 wpa_supplicant[1129]: dbus: flush_object_timeout_handler: Timeout - sending changed properties of object /fi/w1/wpa_supplicant1/Interfaces/0
+Nov 21 08:47:23 ezpad-m10 wpa_supplicant[1129]: nl80211: Event message available
+--
+Nov 21 08:47:27 ezpad-m10 wpa_supplicant[1129]: wlan0:    selected based on RSN IE
+Nov 21 08:47:27 ezpad-m10 wpa_supplicant[1129]: wlan0:    selected BSS <ap-bssid-24g> ssid='<ssid>'
+Nov 21 08:47:27 ezpad-m10 wpa_supplicant[1129]: wlan0: Considering connect request: reassociate: 1  selected: <ap-bssid-24g>  bssid: 00:00:00:00:00:00  pending: 00:00:00:00:00:00  wpa_state: SCANNING  ssid=0x5588981450  current_ssid=0x5588981450
+Nov 21 08:47:27 ezpad-m10 wpa_supplicant[1129]: wlan0: Request association with <ap-bssid-24g>
+--
+Nov 21 08:47:27 ezpad-m10 wpa_supplicant[1129]: wlan0: WPA: clearing own WPA/RSN IE
+Nov 21 08:47:27 ezpad-m10 wpa_supplicant[1129]: wlan0: RSN: clearing own RSNXE
+Nov 21 08:47:27 ezpad-m10 wpa_supplicant[1129]: RSN: PMKSA cache search - network_ctx=0x5588981450 try_opportunistic=0 akmp=0x0
+Nov 21 08:47:27 ezpad-m10 wpa_supplicant[1129]: RSN: Search for BSSID <ap-bssid-24g>
+--
+Nov 21 08:47:27 ezpad-m10 wpa_supplicant[1129]: WPA: set AP RSN IE - hexdump(len=22): 30 14 01 00 00 0f ac 04 01 00 00 0f ac 04 01 00 00 0f ac 02 00 00
+Nov 21 08:47:27 ezpad-m10 wpa_supplicant[1129]: wlan0: WPA: clearing AP RSNXE
+Nov 21 08:47:27 ezpad-m10 wpa_supplicant[1129]: wlan0: WPA: AP group 0x10 network profile group 0x18; available group 0x10
+Nov 21 08:47:27 ezpad-m10 wpa_supplicant[1129]: wlan0: WPA: using GTK CCMP
+Connection '<ssid>' (540d0d10-28c0-4665-84ca-6ed480dd1de9) successfully deleted.
+root@ezpad-m10:~# 

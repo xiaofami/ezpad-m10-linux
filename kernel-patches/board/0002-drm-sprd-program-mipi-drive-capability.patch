@@ -1,0 +1,102 @@
+diff --git a/drivers/gpu/drm/sprd/megacores_pll.c b/drivers/gpu/drm/sprd/megacores_pll.c
+index fa51a25cf..4d114b56b 100644
+--- a/drivers/gpu/drm/sprd/megacores_pll.c
++++ b/drivers/gpu/drm/sprd/megacores_pll.c
+@@ -119,6 +119,16 @@ int dphy_pll_config(struct dsi_context *ctx)
+ 	}
+ 	dphy_set_pll_reg(pll, regmap);
+ 
++	/*
++	 * Stock U-Boot hardcodes CONFIG_MIPI_DRIVE_CAPABILITY=7 and the stock
++	 * kernel applies the DT "sprd,mipi-drive-capability" value to D-PHY
++	 * register 0x25 (ldoop4_sel). Without it the 4-lane HS link runs at
++	 * the reset drive strength and shows pattern-dependent black lines.
++	 */
++	if (ctx->mipi_drive_capability)
++		regmap_update_bits(regmap, 0x25, 0x7,
++				   ctx->mipi_drive_capability);
++
+ 	return 0;
+ }
+ 
+diff --git a/drivers/gpu/drm/sprd/sprd_dsi.c b/drivers/gpu/drm/sprd/sprd_dsi.c
+index 527e62bdf..bb329d22e 100644
+--- a/drivers/gpu/drm/sprd/sprd_dsi.c
++++ b/drivers/gpu/drm/sprd/sprd_dsi.c
+@@ -137,6 +137,7 @@
+ 
+ #define VIDEO_SIG_DELAY_CONFIG 0xD0
+ #define VIDEO_SIG_DELAY GENMASK(23, 0)
++#define VIDEO_SIG_DELAY_MODE BIT(24)
+ 
+ #define PHY_TST_CTRL0 0xF0
+ #define PHY_TESTCLR BIT(0)
+@@ -542,8 +543,22 @@ static int sprd_dsi_dpi_video(struct dsi_context *ctx)
+ 	dsi_reg_wr(ctx, VID_MODE_CFG, FRAME_BTA_ACK_EN, 15, ctx->frame_ack_en);
+ 	dsi_reg_wr(ctx, DPI_VIDEO_FORMAT, DPI_VIDEO_MODE_FORMAT, 0, coding);
+ 	dsi_reg_wr(ctx, VID_MODE_CFG, VID_MODE_TYPE, 0, ctx->burst_mode);
+-	byte_cycle = 95 * hline * ratio_x1000 / 100000;
+-	dsi_reg_wr(ctx, VIDEO_SIG_DELAY_CONFIG, VIDEO_SIG_DELAY, 0, byte_cycle);
++	if (ctx->video_sig_delay_manual) {
++		/*
++		 * Manual mode: the auto delay lets this panel's pixel memory
++		 * read start mid-line, showing the image shifted right by half
++		 * a line (600 px, wrapping at the edges).  Use the panel's
++		 * calibrated delay instead.
++		 */
++		dsi_reg_up(ctx, VIDEO_SIG_DELAY_CONFIG, VIDEO_SIG_DELAY_MODE,
++			   VIDEO_SIG_DELAY_MODE);
++		dsi_reg_wr(ctx, VIDEO_SIG_DELAY_CONFIG, VIDEO_SIG_DELAY, 0,
++			   ctx->video_sig_delay);
++	} else {
++		byte_cycle = 95 * hline * ratio_x1000 / 100000;
++		dsi_reg_wr(ctx, VIDEO_SIG_DELAY_CONFIG, VIDEO_SIG_DELAY, 0,
++			   byte_cycle);
++	}
+ 	byte_cycle = hline * ratio_x1000 / 1000;
+ 	writel(byte_cycle, ctx->base + VIDEO_LINE_TIME);
+ 	byte_cycle = vm->hsync_len * ratio_x1000 / 1000;
+@@ -1339,6 +1354,22 @@ static int sprd_dsi_probe(struct platform_device *pdev)
+ 	if (!dsi->ctx.pll.platform)
+ 		return -EINVAL;
+ 
++	{
++		u32 drive_capability;
++		u32 video_sig_delay;
++
++		if (!device_property_read_u32(dev, "sprd,mipi-drive-capability",
++					      &drive_capability))
++			dsi->ctx.mipi_drive_capability = drive_capability & 0x7;
++
++		if (!device_property_read_u32(dev,
++					      "sprd,video-sig-delay-manual",
++					      &video_sig_delay)) {
++			dsi->ctx.video_sig_delay = video_sig_delay;
++			dsi->ctx.video_sig_delay_manual = true;
++		}
++	}
++
+ 	dsi->ctx.clk = devm_clk_get_optional(dev, "pclk");
+ 	if (IS_ERR(dsi->ctx.clk))
+ 		return dev_err_probe(dev, PTR_ERR(dsi->ctx.clk),
+diff --git a/drivers/gpu/drm/sprd/sprd_dsi.h b/drivers/gpu/drm/sprd/sprd_dsi.h
+index 11137ee7f..33c9836d4 100644
+--- a/drivers/gpu/drm/sprd/sprd_dsi.h
++++ b/drivers/gpu/drm/sprd/sprd_dsi.h
+@@ -136,6 +136,16 @@ struct dsi_context {
+ 	bool frame_ack_en;
+ 	/* enable receiving tear effect ack packets - for cmd mode */
+ 	bool te_ack_en;
++	/* D-PHY HS drive strength (ldoop4_sel), 0 keeps the reset value */
++	u8 mipi_drive_capability;
++	/*
++	 * Optional manual VIDEO_SIG_DELAY override in DSI byte clocks.
++	 * When video_sig_delay_manual is set, the auto-computed value is
++	 * bypassed and the packet handler reads pixel memory after exactly
++	 * video_sig_delay byte cycles from HSYNC.
++	 */
++	u32 video_sig_delay;
++	bool video_sig_delay_manual;
+ };
+ 
+ struct sprd_dsi {

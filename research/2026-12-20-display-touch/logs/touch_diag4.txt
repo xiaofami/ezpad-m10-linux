@@ -1,0 +1,31 @@
+===DMESGLEN===
+1769
+[   11.387554] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[   11.387555] [Audio:SIPC] aud_send_cmd out,cmd =9 id:3 ret-value:0,repeat_count=1
+[   11.387557] [ASoC: VBC ] vbc_dg_put: 657:vbc_dg_put VBC_DG_ADC0 l:00 r:00
+[   11.387570] [Audio:SIPC] audio_cmd_copy, write cmd para: txbuf_addr_v=0xffffffc08209d000, tx_len=16
+[   11.387572] [Audio:SMSG] warning aud_smsg_recv cache is empty!
+[   11.387573] [Audio:SIPC] aud_recv_cmd channel =0 cmd=9 ENODATA
+[   11.387575] [Audio:SIPC] aud_send_cmd in,cmd =9 id:3 ret-value:0
+[   11.387576] [Audio:SIPC] aud_send_msg,cmd: 0x9, value0: 0x3, value1: 0xffffffff,
+[   11.387577] [Audio:SIPC]  value2: 0x87780000, value3: 0x0
+[   11.387579] [Audio:SMSG] aud_smsg_send: dst=1, channel=0
+[   11.387583] [Audio:SIPC] aud_send_cmd 694 wait dsp
+[   11.387609] [Audio:SIPC] aud_recv_cmd, chan: 0x0, cmd: 0x9, value0: 0x3, value1: 0xffffffff,
+[   11.387611] [Audio:SIPC]  value2: 0x87780000, value3: 0x0, timeout: 750
+[   11.387613] [Audio:SIPC] aud_send_cmd out,cmd =9 id:3 ret-value:0,repeat_count=1
+[   11.387615] [ASoC: VBC ] vbc_dg_put: 657:vbc_dg_put VBC_DG_ADC1 l:00 r:00
+===EDTMOD===
+===MODDEP===
+-rw-r--r-- 1 root root 9557 Dec 19  2026 /lib/modules/7.1.0-rc1-sprd-ums512+/modules.dep
+===MODPROBE===
+modprobe: FATAL: Module edt_ft5x06 not found in directory /lib/modules/7.1.0-rc1-sprd-ums512+
+rc=1
+[   60.358401]  invoke_syscall+0x48/0xf8
+[   60.358406]  el0_svc_common+0x90/0xdc
+[   60.358412]  do_el0_svc+0x1c/0x28
+[   60.358417]  el0_svc+0x38/0xe8
+[   60.358423]  el0t_64_sync_handler+0x78/0x12c
+[   60.358429]  el0t_64_sync+0x198/0x19c
+[   60.358434] ---[ end trace 0000000000000000 ]---
+[   65.099113] Disables boost it is 60 seconds after boot up

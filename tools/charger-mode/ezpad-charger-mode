@@ -1,0 +1,13 @@
+#!/bin/sh
+# systemd generator: boot into charger.target when stock U-Boot says charger boot.
+early="$2"
+[ -e /etc/ezpad-charger-mode.enabled ] || exit 0
+args=""
+[ -r /sys/firmware/devicetree/base/chosen/bootargs ] && \
+	args="$(tr '\0' ' ' < /sys/firmware/devicetree/base/chosen/bootargs)"
+case "$args" in
+	*androidboot.mode=charger*)
+		ln -sfn /etc/systemd/system/charger.target "$early/default.target"
+		;;
+esac
+exit 0

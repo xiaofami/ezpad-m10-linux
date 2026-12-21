@@ -1,0 +1,11 @@
+#!/bin/bash
+ND=$HOME/ndk/toolchains/llvm/prebuilt/darwin-x86_64/bin
+TOOLCHAIN=$(cd "$(dirname "$0")/.." && pwd)
+FAKE="$TOOLCHAIN/libfake/libgcc.a"
+for a in "$@"; do
+  if [ "$a" = "-print-libgcc-file-name" ]; then
+    echo "$FAKE"
+    exit 0
+  fi
+done
+exec "$ND/clang" --target=aarch64-linux-gnu -ffreestanding -fno-stack-protector -fno-builtin "$@"

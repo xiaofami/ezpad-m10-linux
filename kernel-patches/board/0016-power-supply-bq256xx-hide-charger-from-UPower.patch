@@ -1,0 +1,28 @@
+diff --git a/drivers/power/supply/bq256xx_charger.c b/drivers/power/supply/bq256xx_charger.c
+index d3bb324..c769e5f 100644
+--- a/drivers/power/supply/bq256xx_charger.c
++++ b/drivers/power/supply/bq256xx_charger.c
+@@ -1207,7 +1207,6 @@ static enum power_supply_property bq256xx_power_supply_props[] = {
+ 	POWER_SUPPLY_PROP_MANUFACTURER,
+ 	POWER_SUPPLY_PROP_MODEL_NAME,
+ 	POWER_SUPPLY_PROP_STATUS,
+-	POWER_SUPPLY_PROP_ONLINE,
+ 	POWER_SUPPLY_PROP_HEALTH,
+ 	POWER_SUPPLY_PROP_INPUT_VOLTAGE_LIMIT,
+ 	POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT,
+@@ -1244,7 +1243,14 @@ static int bq256xx_property_is_writeable(struct power_supply *psy,
+ 
+ static const struct power_supply_desc bq256xx_power_supply_desc = {
+ 	.name = "bq256xx-charger",
+-	.type = POWER_SUPPLY_TYPE_USB,
++	/*
++	 * This supply is the charger's limit-control interface, not the
++	 * board's input-presence detector (SC2730 TCPM reports that through
++	 * tcpm-source-psy).  UPower shows a USB supply with an online
++	 * attribute as a second AC adapter, so keep this one out of that
++	 * list: with type Unknown and no online property UPower ignores it.
++	 */
++	.type = POWER_SUPPLY_TYPE_UNKNOWN,
+ 	.usb_types = BIT(POWER_SUPPLY_USB_TYPE_SDP) |
+ 		     BIT(POWER_SUPPLY_USB_TYPE_CDP) |
+ 		     BIT(POWER_SUPPLY_USB_TYPE_DCP) |
