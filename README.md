@@ -9,8 +9,9 @@
 
 > **当前状态（2026-12-22）**：主线 Linux 可以从 eMMC `boot_b` 启动，根文件系统在 microSD
 > 卡 p3（Debian 13 + XFCE），原厂 SPL/U-Boot 和 Android `boot_a` 不动；显示、触摸、
-> Wi-Fi 2.4/5 GHz、蓝牙、扬声器、音量键、电池/充电、GPU、关机与离线充电模式已经实机验证。
-> 详细状态、已踩坑点和未完成路线见下文。
+> Wi-Fi 2.4/5 GHz、蓝牙（含 BLE HID 遥控器）、扬声器、音量键、电池/充电、GPU、关机与
+> 离线充电模式已经实机验证。Trusty 驱动与 `kernelbootcp` TA 已打通，pmsys 可由 TrustOS
+> 启动；**modem 核仍未响应 SIPC，4G/AT/VoLTE 尚未打通**。详细状态、已踩坑点和未完成路线见下文。
 
 ---
 
@@ -32,16 +33,17 @@
 
 ## 当前成果 / 已验证功能
 
-在最终测试镜像（内核 `7.1.0-rc1-sprd-ums512+ #17`，`boot_b` SHA-256
-`234e2b816f87555bbdde042bc9efe3b3fb715c62315f912858238f5b50c658b5`）上实测：
+在已验证的测试镜像（内核 `7.1.0-rc1-sprd-ums512+ #17`，`boot_b` SHA-256
+`234e2b816f87555bbdde042bc9efe3b3fb715c62315f912858238f5b50c658b5`；Trusty/modem 实验为
+`#25`，见 `docs/trusty-modem-2026-12-22.md`）上实测：
 
 | 子系统 | 状态 | 说明 |
 | --- | --- | --- |
 | 启动链 | ✅ | 保留原厂 SPL/U-Boot；`misc` 选 B 槽，启动 `boot_b` 内主线内核 + 自带 DTB + initrd（固件）；根文件系统为 SD 卡 p3 Debian 13；Android 留在 A 槽 |
-| 显示 / GPU | ✅ | DSI 画面正确（修 DSI `VIDEO_SIG_DELAY` 相位和 DPI 时钟硬编码）；Panfrost 可用；背光可调 |
+| 显示 / GPU | ✅ | DSI 画面正确（修 DSI `VIDEO_SIG_DELAY` 相位和 DPI 时钟硬编码）；Panfrost 可用；背光可调并已持久化（1800/2499） |
 | 触摸 | ✅ | Silead 固件 `X107_CJ_GG_10.fw`；量程 1728×1152；Xorg/libinput 触摸正常，支持基本点击/拖动；手势见“未完成” |
 | Wi-Fi | ✅ | 2.4/5 GHz 扫描、连接、断线重连均验证；固件 `wcnmodem.bin`、`sprd/*.ini`。修复了实机固件收到 probe/assoc extra IEs 就 assert 的问题（补丁 0014–0018），5 GHz 实测 SSH 上传/下载约 3.4/4.3 MB/s |
-| 蓝牙 | ✅ | `hci0` 自动上电、可发现/可配对（PSCAN ISCAN），`bluetoothctl scan` 发现周边 BLE 设备；实际与外部设备配对未测。修复关机阻塞（0011）及 rfkill 软阻塞/开机自动上电（rootfs 服务） |
+| 蓝牙 | ✅ | `hci0` 自动上电、可发现/可配对（PSCAN ISCAN）；修复关机阻塞（0011）及 rfkill 软阻塞/开机自动上电（rootfs 服务）。BLE HID 遥控器 `Télécommande` 已配对/信任，开机出现 Keyboard/Mouse 输入设备（`CONFIG_UHID=y`） |
 | 音频 | ✅（扬声器） | 修复默认关闭的 FE→BE 路由、codec 输出选择和外部 PA 使能；`alsactl store` 后重启自动恢复；PipeWire 正常出现 `Built-in Audio Stereo`。耳机插孔检测驱动仍是 stub，未完整验证 |
 | 音量键 / 电源键 | ✅ | 内核 `gpio-keys` 正常上报；rootfs 增加 XFCE 快捷键调用 `wpctl` 调音量；电源键可正常开关机 |
 | 电池 / 充电 | ✅ | FGU + BQ25601 正常显示充放电；修复 UPower 里 BQ25601 的“假电池”和“假充电器”（补丁 0003、0016）。满电显示 93% 为库仑计未校准/终止电流参数所致，后续可校准 |
@@ -64,9 +66,14 @@
   目前尚未把 CM4/pm_sys 的 sensor hub 通道和固件接起来。
 - **摄像头 / 闪光灯**：原厂 DT 有 `sensor-main@20`、`sensor-sub@5a` 和 `cp2155` 闪光灯；
   主线没有展锐 DCAM/CAMSYS/ISP 驱动，暂不可用（大工程）。
-- **4G / VoLTE 调制解调器**：原厂 DTB 有 `sipc-lte`、`spipe_lte`、`cp-mem@89600000`
-  等基带通道；原厂 Android 支持 SIM/VoLTE/4G，但主线没有 Unisoc modem/CP 驱动与
-  Linux 通话/IMS 栈，当前无法在 Linux 下使用，只能留在 Android。
+- **4G / VoLTE 调制解调器（进行中）**：原厂 DTB 有 `sipc-lte`、`spipe_lte`、`cp-mem@89600000`
+  等基带通道。当前已移植主线 Trusty 驱动与 `kernelbootcp` TA 客户端，能通过 TrustOS
+  完成 5 个镜像的 AVB 校验并释放 `pmsys` 复位（`remoteproc1` 的 SIPC DFS channel 22 已 open）；
+  `sprd_modem` 也已补 `ums512` / MECP 镜像加载。但 modem 核仍没有回应 SIPC OPEN，
+  `/dev/wwan*`、`/dev/stty*` 尚未出现，AT、SIM 驻网、数据面与 VoLTE 都未打通；4G/VoLTE
+  目前仍只能在原厂 Android 下使用。进度与下一步排查见
+  [`docs/trusty-modem-2026-12-22.md`](docs/trusty-modem-2026-12-22.md) 和
+  [`research/2026-12-22-modem-report/`](research/2026-12-22-modem-report/)。
 - **FM 收音机 / GNSS**：硬件位于 WCN（SC2355）模块内；主线 `sprdwcn` 裁剪了 FM 和 GNSS
   （stub），需要从 vendor BSP 移植 FM 命令与用户态接口。
 - **U-Boot / open SPL 路线**：本仓库默认不改启动链；已探索过的 open SPL 写入 boot0、
@@ -119,7 +126,7 @@ BootROM -> 原厂 SPL (boot0) -> trustos/sml/teecfg -> 原厂 U-Boot
 ├── kernel-patches/
 │   ├── README.md             补丁栈说明、上游对应关系、验证状态
 │   ├── apply.sh              顺序应用 board/*.patch
-│   └── board/0001..0018-*.patch
+│   └── board/0001..0021-*.patch
 ├── docs/                     开发日志与专题文档（建议先读 docs/README.md）
 │   ├── README.md             文档索引与阅读顺序
 │   ├── PROJECT_STATUS.md     完整开发日志/早期状态矩阵（含历史计划，部分内容已过时）
@@ -128,6 +135,8 @@ BootROM -> 原厂 SPL (boot0) -> trustos/sml/teecfg -> 原厂 U-Boot
 │   ├── wcn-bt-shutdown-battery-fixes-2026-12-21.md
 │   ├── audio-volume-power-2026-12-22.md
 │   ├── charger-mode-2026-12-22.md
+│   ├── bt-remote-backlight-2026-12-22.md
+│   ├── trusty-modem-2026-12-22.md
 │   ├── network-access-2026-12-21.md
 │   ├── slot-b-plan-and-rollback.md
 │   ├── stock-boot-chain-static-analysis.md
@@ -138,7 +147,9 @@ BootROM -> 原厂 SPL (boot0) -> trustos/sml/teecfg -> 原厂 U-Boot
 │   ├── extract_dt.py / dump_dts.py
 │   ├── 2026-12-20-display-touch/
 │   ├── 2026-12-21-wcn-boot/  device-summary、启动 dmesg、脚本副本
-│   └── 2026-12-21-wcn-debug/ 固件 assert、连接恢复、关机/充电测试日志
+│   ├── 2026-12-21-wcn-debug/ 固件 assert、连接恢复、关机/充电测试日志
+│   ├── 2026-12-22-modem-report/ 4G modem 调研报告、审阅意见、Trusty/TIPC 调试记录与脚本
+│   └── book/                 按“可写成书”标准维护的时间线与证据原始记录
 ├── reference/stock-dts/      从本机原厂固件反编译的 DTB/DTS（仅供移植参考）
 ├── tools/
 │   ├── ezpad_cmd.py / ezpad_push.py   串口命令与分块校验上传
@@ -170,8 +181,8 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=../out Image dtbs
 Linux 主机用系统 `aarch64-linux-gnu-gcc` 即可；macOS 上的 host 工具兼容问题（`uuid_t`、
 `endian.h`、BSD sed 等）与可用的 wrapper 脚本在
 [`docs/macos-host-build/README.md`](docs/macos-host-build/README.md)。
-`kernel-patches/README.md` 列出了每个补丁的来源与作用；`0001`–`0018` 已验证可在干净基线按
-顺序应用。
+`kernel-patches/README.md` 列出了每个补丁的来源与作用；`0001`–`0018` 已在干净基线严格
+验证，`0019`–`0021` 已对基线文件 `git apply --check` 并通过 `#25` 实机启动验证。
 
 ### 2. initrd 与 `boot_b` 镜像
 
@@ -272,7 +283,8 @@ Android-style charger mode. Boot time is about 17 s.
 
 **Still open**: moving charger mode into an initramfs static C `/init`; accelerometer/auto-rotate
 via the sensor hub RPMsg channel and firmware; cameras (no mainline DCAM/CAMSYS driver);
-4G/VoLTE modem (hardware present, no mainline Unisoc modem stack); FM/GNSS (trimmed from
+4G/VoLTE modem (Trusty driver and kernelbootcp TA run, pmsys SIPC opened, but the modem core
+still does not answer SIPC OPEN; no AT/data/VoLTE yet); FM/GNSS (trimmed from
 `sprdwcn`); fingerprint/ToF; touch gestures; FGU full-charge calibration; U-Boot/open-SPL
 boot-chain experiments (documented, not the default path).
 

@@ -59,7 +59,8 @@
 			no-map;
 		};
 
-		sipc-mem@87800000 {
+		sipc_modem_region: sipc-mem@87800000 {
+			compatible = "shared-dma-pool";
 			reg = <0 0x87800000 0 0x800000>;
 			no-map;
 		};
@@ -74,7 +75,7 @@
 			no-map;
 		};
 
-		cp-mem@89600000 {
+		modem_region: cp-mem@89600000 {
 			reg = <0 0x89600000 0 0x4900000>;
 			no-map;
 		};
@@ -640,6 +641,273 @@
 			compatible = "sprd,mtty";
 			nvmem-cells = <&uid_start>, <&uid_end>;
 			nvmem-cell-names = "uid-start", "uid-end";
+		};
+	};
+};
+
+/*
+ * Integrated LTE modem (PUBCP) on UMS512. Channel numbers, ring sizes and
+ * memory layout are taken from the board's stock DTB (sprd-sipc/spipe/sipx/
+ * seth nodes) and the vendor ums512-modem.dtsi.
+ */
+&soc {
+	modem: modem@4400 {
+		compatible = "sprd,ums512-modem";
+		reg = <0x0 0x4400 0x0 0x1000>;
+
+		sprd,syscon-aon-apb = <&aon_apb_regs>;
+		sprd,syscon-pmu-apb = <&pmu_apb_regs>;
+
+		resets = <&pmu_gate RESET_PMU_APB_PUBCP_SOFT_RST>;
+		power-domains = <&pmu UMS512_POWER_DOMAIN_PUBCP>;
+
+		memory-region = <&modem_region>;
+		firmware-name = "sprd/l_modem.bin";
+
+		wakeup-source;
+
+		sipc {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			label = "modem";
+
+			mboxes = <&mailbox 2>;
+
+			memory-region = <&sipc_modem_region>;
+
+			/*
+			 * Stock asks for 2048/64/2048/1024 sipx blocks, which
+			 * together with the sbuf channels no longer fits into
+			 * the 8 MiB sipc-mem carveout used as the DMA pool.
+			 * Ring sizes are advertised through the shared header,
+			 * so start smaller; raise once the pool is enlarged.
+			 */
+			sprd,sipx-dl-blk-count = <1024>;
+			sprd,sipx-dl-ack-count = <64>;
+			sprd,sipx-ul-blk-count = <1024>;
+			sprd,sipx-ul-ack-count = <256>;
+
+			/* stock spipe_lte: channel 4, ringnr 15, 0x1000 bufs */
+			channel@4 {
+				reg = <4>;
+				sprd,channel-type = "sbuf";
+				sprd,channel-name = "lte_misc";
+				#address-cells = <1>;
+				#size-cells = <0>;
+				sprd,num-buffers = <15>;
+				sprd,tx-buf-size = <0x1000>;
+				sprd,rx-buf-size = <0x1000>;
+
+				nv@1 {
+					compatible = "sprd,spipe-nv";
+					reg = <1>, <1>;
+					sprd,channel-name = "lte_nv";
+				};
+
+				timesync@8 {
+					compatible = "sprd,spipe-time";
+					reg = <8>, <8>;
+					sprd,channel-name = "lte_time";
+				};
+			};
+
+			/* stock stty_lte: channel 6, ringnr 32, 0x800 bufs */
+			channel@6 {
+				reg = <6>;
+				sprd,channel-type = "sbuf";
+				sprd,channel-name = "lte_at";
+				#address-cells = <1>;
+				#size-cells = <0>;
+				sprd,num-buffers = <32>;
+				sprd,tx-buf-size = <0x800>;
+				sprd,rx-buf-size = <0x800>;
+
+				atcmd@0 {
+					compatible = "sprd,spipe-at";
+					reg = <0>, <0>;
+					sprd,channel-name = "lte_at0";
+				};
+
+				atcmd@1 {
+					compatible = "sprd,spipe-at";
+					reg = <1>, <1>;
+					sprd,channel-name = "lte_at1";
+				};
+
+				atcmd@2 {
+					compatible = "sprd,spipe-at";
+					reg = <2>, <2>;
+					sprd,channel-name = "lte_at2";
+				};
+
+				atcmd@3 {
+					compatible = "sprd,spipe-at";
+					reg = <3>, <3>;
+					sprd,channel-name = "lte_at3";
+				};
+
+				atcmd@4 {
+					compatible = "sprd,spipe-at";
+					reg = <4>, <4>;
+					sprd,channel-name = "lte_at4";
+				};
+
+				atcmd@5 {
+					compatible = "sprd,spipe-at";
+					reg = <5>, <5>;
+					sprd,channel-name = "lte_at5";
+				};
+			};
+
+			/* stock seth@0..13: channels 7-9, 18-20, 24-31 */
+			channel@7 {
+				compatible = "sprd,seth";
+				reg = <7>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte0";
+			};
+
+			channel@8 {
+				compatible = "sprd,seth";
+				reg = <8>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte1";
+			};
+
+			channel@9 {
+				compatible = "sprd,seth";
+				reg = <9>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte2";
+			};
+
+			channel@18 {
+				compatible = "sprd,seth";
+				reg = <18>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte3";
+			};
+
+			channel@19 {
+				compatible = "sprd,seth";
+				reg = <19>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte4";
+			};
+
+			channel@20 {
+				compatible = "sprd,seth";
+				reg = <20>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte5";
+			};
+
+			/* stock sdiag_lte: channel 21, ringnr 1, tx 0x8000 rx 0x20000 */
+			channel@21 {
+				reg = <21>;
+				sprd,channel-type = "sbuf";
+				sprd,channel-name = "lte_diag";
+				#address-cells = <1>;
+				#size-cells = <0>;
+				sprd,num-buffers = <1>;
+				sprd,tx-buf-size = <0x8000>;
+				sprd,rx-buf-size = <0x20000>;
+
+				diag@0 {
+					compatible = "sprd,spipe-diag";
+					reg = <0>, <0>;
+					sprd,channel-name = "lte_diag0";
+				};
+			};
+
+			channel@24 {
+				compatible = "sprd,seth";
+				reg = <24>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte6";
+			};
+
+			channel@25 {
+				compatible = "sprd,seth";
+				reg = <25>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte7";
+			};
+
+			channel@26 {
+				compatible = "sprd,seth";
+				reg = <26>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte8";
+			};
+
+			channel@27 {
+				compatible = "sprd,seth";
+				reg = <27>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte9";
+			};
+
+			channel@28 {
+				compatible = "sprd,seth";
+				reg = <28>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte10";
+			};
+
+			channel@29 {
+				compatible = "sprd,seth";
+				reg = <29>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte11";
+			};
+
+			channel@30 {
+				compatible = "sprd,seth";
+				reg = <30>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte12";
+			};
+
+			channel@31 {
+				compatible = "sprd,seth";
+				reg = <31>;
+				sprd,channel-type = "sipx";
+				sprd,channel-name = "seth_lte13";
+			};
+		};
+	};
+};
+
+/* PM / sensor-hub coprocessor that the stock boot chain also starts. */
+&{/soc/pmsys@800000} {
+	status = "okay";
+};
+
+/* Trusty / TrustOS node, copied from the EZpad M10 stock DTB. */
+/ {
+	trusty_ipi: interrupt-controller {
+		compatible = "android,CustomIPI";
+		#interrupt-cells = <1>;
+		interrupt-controller;
+	};
+
+	trusty {
+		compatible = "android,trusty-smc-v1";
+
+		irq {
+			compatible = "android,trusty-irq-v1";
+			interrupt-templates = <&trusty_ipi 0 1 1 1 0 1 1 0 0>;
+			interrupt-ranges = <0 0x0f 0 0x10 0x1f 1 0x20 0xdf 2>;
+		};
+
+		virtio {
+			compatible = "android,trusty-virtio-v1";
+		};
+
+		log {
+			compatible = "android,trusty-log-v1";
 		};
 	};
 };

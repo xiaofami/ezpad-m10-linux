@@ -1,0 +1,317 @@
+diff --git a/drivers/remoteproc/sprd_modem.c b/drivers/remoteproc/sprd_modem.c
+index 55689adf2..563ec0f5c 100644
+--- a/drivers/remoteproc/sprd_modem.c
++++ b/drivers/remoteproc/sprd_modem.c
+@@ -39,11 +39,27 @@ struct sprd_modem_info {
+ 	u32 corereset_mask;
+ };
+ 
++/* T618/PUBCP image header ("MECPV1.0") embedded in the l_modem partition */
++#define SPRD_MODEM_MECP_BOOTCODE_OFF	0xd0
++#define SPRD_MODEM_MECP_REGION_OFF	0x1a0
++#define SPRD_MODEM_MECP_REGION_MAX	8
++
++struct sprd_modem_mecp_region {
++	char name[20];
++	__le32 unused;
++	__le64 base;
++	__le32 size;
++	__le32 flags;
++	__le32 count;
++	__le32 unused2;
++} __packed;
++
+ struct sprd_modem {
+ 	struct device *dev;
+ 	struct sprd_sipc_subdev sipc;
+ 	struct reset_control *reset;
+ 	struct regmap *aon_apb_regs;
++	struct regmap *pmu_apb_regs;
+ 	const struct sprd_modem_info *info;
+ 	phys_addr_t mem_base;
+ 	size_t mem_size;
+@@ -64,6 +80,7 @@ const struct sprd_modem_region_def sprd_modem_region_defs[] = {
+ 	{ .name = "runnv", .filename = "sprd/l_runtimenv.bin" },
+ 	{ .name = "gdsp", .filename = "sprd/l_gdsp.bin" },
+ 	{ .name = "ldsp", .filename = "sprd/l_ldsp.bin" },
++	{ .name = "cdsp", .filename = "sprd/l_cdsp.bin" },
+ 	{ /* sentinel */ }
+ };
+ 
+@@ -71,9 +88,9 @@ static int sprd_modem_load_region(struct sprd_modem *m,
+ 				  const struct firmware *fw,
+ 				  void *mem, int idx,
+ 				  const struct sprd_modem_region_def *rdef,
+-				  struct sprd_modem_region_header *rhdr)
++				  const char *name, u64 region_start, u64 region_size)
+ {
+-	u64 region_start, region_end, region_size;
++	u64 region_end;
+ 	int ret;
+ 
+ 	if (rdef->filename)
+@@ -81,12 +98,11 @@ static int sprd_modem_load_region(struct sprd_modem *m,
+ 	else
+ 		dev_dbg(m->dev, "loading base image into region %s\n", rdef->name);
+ 
+-	region_start = le64_to_cpu(rhdr->base);
+-	region_size = le64_to_cpu(rhdr->size);
+ 	region_end = region_start + region_size;
+ 
+-	if (region_end > (m->mem_base + m->mem_size) || region_start < m->mem_base) {
+-		dev_err(m->dev, "region %d (%s) outside memory range\n", idx, rdef->name);
++	if (region_end > (m->mem_base + m->mem_size) || region_start < m->mem_base ||
++	    region_end < region_start) {
++		dev_err(m->dev, "region %d (%s) outside memory range\n", idx, name);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -113,27 +129,185 @@ static int sprd_modem_load_region(struct sprd_modem *m,
+ 	return 0;
+ }
+ 
++/*
++ * The stock bootloader hands the CP its boot parameters through
++ * /chosen/bootargs: the tokens following "modem=<mode>" (crystal type, RF
++ * board/hardware ids, lte mode, ...).  Vendor modem_control copies that part
++ * into the cpcmdline region; do the same, without depending on /proc/cmdline
++ * (which this kernel overrides).
++ */
++static void sprd_modem_fill_cpcmdline(struct sprd_modem *m, void *mem,
++				      u64 base, u64 size)
++{
++	struct device_node *chosen;
++	const char *args, *p;
++	const char *stop, *end;
++	void *dst = mem + (base - m->mem_base);
++	size_t n;
++	int len;
++
++	if (!size)
++		return;
++
++	memset(dst, 0, size);
++	if (size == 1)
++		return;
++
++	chosen = of_find_node_by_path("/chosen");
++	if (!chosen)
++		return;
++
++	args = of_get_property(chosen, "bootargs", &len);
++	if (!args || len <= 0 || args[len - 1] != '\0') {
++		of_node_put(chosen);
++		return;
++	}
++	of_node_put(chosen);
++
++	for (p = args; *p; ) {
++		if (!strncmp(p, "modem=", 6) && (p == args || p[-1] == ' '))
++			break;
++		p = strchr(p, ' ');
++		if (!p)
++			break;
++		p++;
++	}
++	if (!*p || strncmp(p, "modem=", 6))
++		return;
++
++	/* skip the modem=<mode> token itself, keep what follows it */
++	p += 6;
++	while (*p && *p != ' ')
++		p++;
++	while (*p == ' ')
++		p++;
++	stop = strstr(p, "cpcmdline=end");
++	end = stop ? stop : p + strlen(p);
++	while (end > p && end[-1] == ' ')
++		end--;
++
++	n = end - p;
++	if (n > size - 1)
++		n = size - 1;
++	memcpy(dst, p, n);
++	for (size_t i = 0; i < n; i++) {
++		char c = ((char *)dst)[i];
++
++		if (c == '\n' || c == '\r' || c == '\t')
++			((char *)dst)[i] = ' ';
++	}
++
++	dev_dbg(m->dev, "MECP cpcmdline: %s\n", (char *)dst);
++}
++
++static int sprd_modem_load_mecp(struct sprd_modem *m,
++				const struct firmware *fw, void *mem)
++{
++	const struct sprd_modem_mecp_region *rhdr;
++	const struct sprd_modem_region_def *rdef;
++	const u8 *hdr = fw->data;
++	u32 bootcode_len;
++	int i, ret = 0;
++
++	if (fw->size < SPRD_MODEM_MECP_REGION_OFF +
++			 SPRD_MODEM_MECP_REGION_MAX * sizeof(*rhdr)) {
++		dev_err(m->dev, "MECP image too small\n");
++		return -EINVAL;
++	}
++
++	bootcode_len = le32_to_cpup((const __le32 *)(hdr + SPRD_MODEM_MECP_BOOTCODE_OFF));
++	if (bootcode_len * 4 > 200) {
++		dev_err(m->dev, "invalid bootcode size in MECP image\n");
++		return -EINVAL;
++	}
++
++	memcpy_toio(m->bootmem, hdr + SPRD_MODEM_MECP_BOOTCODE_OFF + 4,
++		    bootcode_len * 4);
++
++	for (i = 0; i < SPRD_MODEM_MECP_REGION_MAX; i++) {
++		char name[21];
++		u64 base, size;
++
++		rhdr = (const void *)(hdr + SPRD_MODEM_MECP_REGION_OFF +
++				      i * sizeof(*rhdr));
++		if (!rhdr->name[0])
++			break;
++
++		memcpy(name, rhdr->name, sizeof(rhdr->name));
++		name[sizeof(rhdr->name)] = '\0';
++		base = le64_to_cpu(rhdr->base);
++		size = le32_to_cpu(rhdr->size);
++
++		dev_dbg(m->dev, "found MECP region %s at %08llx size %08llx\n",
++			name, base, size);
++
++		for (rdef = sprd_modem_region_defs; rdef->name; rdef++) {
++			if (!strcmp(name, rdef->name)) {
++				if (!strcmp(name, "cpcmdline")) {
++					sprd_modem_fill_cpcmdline(m, mem, base, size);
++					continue;
++				}
++				ret = sprd_modem_load_region(m, fw, mem, i, rdef,
++							     name, base, size);
++				if (ret < 0)
++					return ret;
++			}
++		}
++	}
++
++	return 0;
++}
++
+ static int sprd_modem_load(struct rproc *rproc, const struct firmware *fw)
+ {
+ 	struct sprd_modem_image_header *hdr = (void *)fw->data;
+ 	const struct sprd_modem_region_def *rdef;
+ 	struct sprd_modem_region_header *rhdr;
+ 	struct sprd_modem *m = rproc->priv;
++	bool mecp = fw->size >= 8 && !memcmp(fw->data, "MECPV1.0", 8);
+ 	int i, ret = 0;
+ 	void *mem;
+ 
+-	if (le32_to_cpu(hdr->bootcode_len) * 4 > sizeof(hdr->bootcode)) {
+-		dev_err(m->dev, "invalid bootcode size in image\n");
+-		return -EINVAL;
+-	}
+-
+-	memcpy_toio(m->bootmem, hdr->bootcode, le32_to_cpu(hdr->bootcode_len) * 4);
+-
+ 	mem = memremap(m->mem_base, m->mem_size, MEMREMAP_WC);
+ 	if (!mem) {
+ 		dev_err(m->dev, "failed to map memory region\n");
+ 		return -EBUSY;
+ 	}
++	memset(mem, 0, m->mem_size);
++
++	/*
++	 * The stock bootloader may already have started the CP with its small
++	 * bootstrap; put it back into reset/shutdown before overwriting its
++	 * memory and ring buffers (the vendor modem_control calls "stop"
++	 * before loading the images).
++	 */
++	regmap_set_bits(m->aon_apb_regs, m->info->corereset_reg,
++			m->info->corereset_mask);
++	reset_control_assert(m->reset);
++	if (m->pmu_apb_regs) {
++		regmap_set_bits(m->pmu_apb_regs, 0xcc, BIT(18));
++		regmap_set_bits(m->pmu_apb_regs, 0x58, BIT(25));
++	}
++	msleep(50);
++
++	if (mecp) {
++		ret = sprd_modem_load_mecp(m, fw, mem);
++		goto out;
++	}
++
++	if (fw->size < sizeof(*hdr)) {
++		dev_err(m->dev, "image too small for modem header\n");
++		ret = -EINVAL;
++		goto out;
++	}
++
++	if (le32_to_cpu(hdr->bootcode_len) * 4 > sizeof(hdr->bootcode)) {
++		dev_err(m->dev, "invalid bootcode size in image\n");
++		ret = -EINVAL;
++		goto out;
++	}
++
++	memcpy_toio(m->bootmem, hdr->bootcode, le32_to_cpu(hdr->bootcode_len) * 4);
+ 
+ 	for (i = 0; i < ARRAY_SIZE(hdr->region_info); i++) {
+ 		rhdr = &hdr->region_info[i];
+@@ -145,7 +319,10 @@ static int sprd_modem_load(struct rproc *rproc, const struct firmware *fw)
+ 
+ 		for (rdef = sprd_modem_region_defs; rdef->name; rdef++) {
+ 			if (!strncmp(rhdr->name, rdef->name, sizeof(rhdr->name))) {
+-				ret = sprd_modem_load_region(m, fw, mem, i, rdef, rhdr);
++				ret = sprd_modem_load_region(m, fw, mem, i, rdef,
++							     rhdr->name,
++							     le64_to_cpu(rhdr->base),
++							     le64_to_cpu(rhdr->size));
+ 				if (ret < 0)
+ 					goto out;
+ 			}
+@@ -167,10 +344,18 @@ static int sprd_modem_start(struct rproc *rproc)
+ 	if (ret < 0)
+ 		goto err_pm_disable;
+ 
++	/* release force shutdown / force deep sleep, like the vendor loader */
++	if (m->pmu_apb_regs) {
++		regmap_clear_bits(m->pmu_apb_regs, 0x58, BIT(25));
++		regmap_clear_bits(m->pmu_apb_regs, 0xcc, BIT(18));
++	}
++
+ 	ret = reset_control_deassert(m->reset);
+ 	if (ret < 0)
+ 		goto err_pm_put;
+ 
++	msleep(50);
++
+ 	/* start processor */
+ 	regmap_clear_bits(m->aon_apb_regs, m->info->corereset_reg,
+ 			  m->info->corereset_mask);
+@@ -275,6 +460,9 @@ static int sprd_modem_probe(struct platform_device *pdev)
+ 		return PTR_ERR(m->aon_apb_regs);
+ 	}
+ 
++	m->pmu_apb_regs = syscon_regmap_lookup_by_phandle_optional(dev->of_node,
++							"sprd,syscon-pmu-apb");
++
+ 	m->reset = devm_reset_control_get(dev, NULL);
+ 	if (IS_ERR(m->reset)) {
+ 		dev_err(m->dev, "failed to get modem reset\n");
+@@ -306,8 +494,14 @@ static const struct sprd_modem_info ums9230_modem_info = {
+ 	.corereset_mask = BIT(10),
+ };
+ 
++static const struct sprd_modem_info ums512_modem_info = {
++	.corereset_reg = 0x0174,
++	.corereset_mask = BIT(10),
++};
++
+ static const struct of_device_id sprd_modem_of_match[] = {
+ 	{ .compatible = "sprd,ums9230-modem", .data = &ums9230_modem_info },
++	{ .compatible = "sprd,ums512-modem", .data = &ums512_modem_info },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, sprd_modem_of_match);

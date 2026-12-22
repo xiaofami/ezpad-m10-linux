@@ -30,7 +30,10 @@ kernel-patches/
 │   ├── 0015-net-sprdwcn-define-FLAG_WCN_USER-for-user-builds.patch            # 原厂 user 版语义：assert 走 reset 而非只 dump
 │   ├── 0016-power-supply-bq256xx-hide-charger-from-UPower.patch              # 去掉假充电器：bq256xx-charger 不再被 UPower 当作 line power
 │   ├── 0017-net-wireless-unisoc-sc23xx-ignore-assoc-req-ies-that-assert-fw.patch  # 连接时忽略 assoc request IEs（同样触发固件 assert）
-│   └── 0018-net-wireless-unisoc-sc23xx-send-only-rsn-wpa-ies-on-connect.patch  # 只发 RSN/WPA IE，过滤 0x7f 等导致 assert 的 IE，避免 AP 拒绝关联
+│   ├── 0018-net-wireless-unisoc-sc23xx-send-only-rsn-wpa-ies-on-connect.patch  # 只发 RSN/WPA IE，过滤 0x7f 等导致 assert 的 IE，避免 AP 拒绝关联
+│   ├── 0019-arm64-dts-sprd-ezpad-m10-add-modem-pmsys-sipc-nodes.patch         # EZpad DT：modem/sipc/pmsys/Trusty 节点补充
+│   ├── 0020-remoteproc-sprd-modem-add-ums512-t618-mecp-support.patch         # sprd_modem：UMS512 匹配、MECPV1.0 加载、cpcmdline
+│   └── 0021-drivers-trusty-add-trusty-driver-stack.patch                     # Linux 7.1 适配的 Trusty 驱动栈（TIPC/virtio/IRQ/log）
 ├── apply.sh
 └── README.md
 ```
@@ -84,8 +87,9 @@ Linux 构建机不需要这些。
 
 ## 已验证状态（2026-12-22 整理）
 
-- 整个补丁栈 `0001`–`0018` 已在干净基线 `464b3e7bf45bb300e190339977abba36c8078e1f`
-  上按顺序严格 `git apply` 验证通过。
+- 补丁前 `0001`–`0018` 已在干净基线 `464b3e7bf45bb300e190339977abba36c8078e1f`
+  上按顺序严格 `git apply` 验证通过；`0019`–`0021` 已单独对基线对应文件
+  `git apply --check` 通过，并已编入 `#25` 内核实机启动。
 - 最终测试镜像内核 `#17`（`7.1.0-rc1-sprd-ums512+ #17`，2026-12-21 23:20:32）：
   - `Image`: `13b1984f4dc29396a6aa48a035ddf5f2772c006a9c50df3274337efb4d4c6351`
   - DTB: `caae31373cdd555af5509d376742eabc6e6ce0df593e534989b7360cc264db1f`
@@ -96,5 +100,9 @@ Linux 构建机不需要这些。
 - 其中 `0007`–`0013` 直接来自 `thwonp/linux-mainline-sprd` 的 `rotate-fixes`；
   `0014`–`0018` 是为本机原厂固件 `MARLIN3_20A_W21.15.3` 新增的修复与规避
   （详见 `../docs/wcn-bt-shutdown-battery-fixes-2026-12-21.md`）。
-- 仍未完成：initrd 静态 C 充电模式、sensorhub/自动旋转、摄像头、4G/VoLTE、FM/GNSS、
+- `0019`–`0021`（2026-12-22 晚）：`#25` 内核加入 Trusty 驱动栈、UMS512 MECP modem
+  加载与设备树 modem/sipc/pmsys 节点；Trusty/TIPC 可连 `kernelbootcp` TA，`verify(flags=3)`
+  通过后 pmsys 启动（SIPC DFS channel 22 opened），modem 仍未回 SIPC OPEN。镜像哈希与
+  失败排查见 `../docs/trusty-modem-2026-12-22.md`。
+- 仍未完成：initrd 静态 C 充电模式、sensorhub/自动旋转、摄像头、4G/AT/数据/VoLTE、FM/GNSS、
   触摸手势、FGU 完整校准、耳机检测、指纹/ToF 等；详见顶层 `README.md`。

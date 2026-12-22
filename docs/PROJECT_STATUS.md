@@ -781,3 +781,25 @@ root，SD 卡 `mmc0` 启动、Xorg/Panfrost 加载；Linux 内经 `/dev/mmcblk3p
   上传/下载 3.4/4.3 MB/s；扬声器路由修复并出声；音量键快捷键修复并实测；
   UPower 假电池/假充电器去除；待后续：initrd C 充电模式、sensorhub/自动旋转、
   摄像头/基带/FM 无主线驱动、触控手势（xfdesktop 可改 single-click）。
+
+## 27. 2026-12-22 晚：蓝牙遥控器、亮度、Trusty 驱动与 4G modem 启动
+
+- **蓝牙遥控器**：`Télécommande`（BLE HID，电量约 46%）已配对/信任；内核 `#25` 起
+  `CONFIG_UHID=y` 编入内核，不再依赖外置 `uhid.ko`，开机自动出现 Keyboard/Mouse 输入设备。
+- **背光**：亮度调到 1800/2499 并由 systemd-backlight 持久化到
+  `/var/lib/systemd/backlight/platform-backlight:backlight:backlight`，重启自动恢复。
+- **4G modem / Trusty**：
+  - `drivers/trusty/`、`include/linux/trusty/` 已适配 Linux 7.1；`#25` 上
+    `/dev/trusty-ipc-dev0` 正常（Trusty `sharkl5pro, Built: Nov 4 2020`，API v2），
+    `kernelbootcp` TA 可连接。
+  - 反汇编 `modem_control`/TA 得到 0x240 表格式（5×0x70 条目 + 尾部 flags/is_packed）；
+    TrustOS 校验 l_modem 会从 `0x8b000000 + 0x1740000 = 0x8c740000` 读 vbmeta。
+  - 测试模块 `kbcvb.ko` 写入 vbmeta；运行时禁用 `cpuidle/state1` 后
+    `verify(flags=3)` 返回 `01 00 00 00`，TrustOS 释放 pmsys 复位，日志出现
+    `remoteproc1:sipc: dfs channel 22: remote opened`。
+  - **未打通**：modem 核没有发出 SIPC OPEN，`/dev/wwan*`、`/dev/stty*` 不出现；
+    AT/SIM/数据/VoLTE 仍未适配。下一步对照主线与 vendor mailbox/SIPC 与共享内存
+    映射方式；详见 [`trusty-modem-2026-12-22.md`](trusty-modem-2026-12-22.md) 与
+    `research/2026-12-22-modem-report/`。
+  - 注意：每次重启后 `cpuidle state1` 禁用和 `kbcvb.ko` 加载尚未持久化；不要在 CP
+    已启动后再调一次 `verify`，否则 TrustOS 校验失败会冻结整机。
