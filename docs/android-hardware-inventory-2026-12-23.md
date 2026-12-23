@@ -10,8 +10,9 @@
 - 芯片在 WCN（SC2355/UWE5622）内；HAL 为 `vendor.sprd.hardware.broadcastradio@2.0-service`
   （以 `audioserver` 用户运行），设备节点 `/dev/fm`（misc 10:15，`media:media`）。
 - 系统有 FM 应用 `com.android.fmradio` 2.0（`FmMainActivity`）。
-  实测拉起应用后界面停在未播放状态、扬声器路由未打开，推测需要耳机线作天线，
-  未在本轮深挖 UI 操作；HAL 与节点本身齐全。
+  插耳机后复测：应用自动打开设备并调谐到 99.7 MHz（`Tuning to station: 99700 result: 0`，
+  `onProgramInfoChanged` 有信号质量字段），即耳机线兼作收音天线时 FM 正常起播；
+  无耳机时应用停在未播放状态。HAL 与节点本身齐全。
 - Linux 现状：主线 `sprdwcn` 把 FM 裁成 stub。移植路径 = 按 vendor 的 WCN FM 命令
   （SDIO 私有命令）在 `sprdwcn` 上补 FM 子驱动 + `/dev/fm` 字符设备语义，
   或先在用户态复刻 broadcastradio HAL 的 ioctl 序列。优先级低（无现成应用）。

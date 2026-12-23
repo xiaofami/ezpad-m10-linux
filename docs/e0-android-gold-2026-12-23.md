@@ -117,3 +117,28 @@ E0 不能单独回答。
 
 即：关 Wi-Fi 只改变 Android 默认路由与无线电空闲聚合状态，**cpcmdline、load-info、
 驻网与 PDP 承载均不依赖 Wi-Fi，可作为 Linux 侧的固定金标准**；Linux 实验仍按第 7 节执行。
+
+## 9. 播放态音频金标准（插耳机 FM 播放中抓取，2026-12-23）
+
+插耳机后 FM 应用自动起播（99.7 MHz），播放中用 `tinymix` 抓到 codec 实际工作状态，
+与 Linux 侧对比如下（Linux 列为此前实测的运行时默认值）：
+
+| 控制项 | Android 播放中 | Linux 运行时 | 说明 |
+| --- | --- | --- | --- |
+| `DAC LRCLK Select` | **invert** | normal | 路由文件在 speaker/headphone 路径都先设 invert，停播恢复 normal |
+| `HP mix mode` | **0** | 1（驱动 init 写死） | 路由启动设 0、拆除设 1；影响 SDM ramp 路径 |
+| `Inter PA Config` | **303** | 2（alsactl 保存值） | 303 解码：DTRI_F_sel=7、DEMI=1、classD=1、EMI_rate=1；Linux init 只设 DTRI=2 |
+| `DAC Gain` | 3 | 3（驱动种子） | 一致 |
+| `HPL/HPR Gain` | 5 | 4（驱动种子） | 接近，Android 随音量步进由 HAL 设定 |
+| `HPR Pin Switch` | On | **不存在**（widget 在移植代码中被注释） | 右声道引脚开关，Linux 缺该控制 |
+| `Speaker/HeadPhone Function` | 随设备二选一 On | 两个都 On（alsactl 状态） | Linux 现状为双开 |
+| `HPL EAR Sel` | HPL | HPL | 一致 |
+| VBC IIS TX0/TX1 宽度 | 24bit/16→24bit | S24_LE | 一致 |
+
+FM 的 PCM 在 Android 为 `pcm7p`：RW_INTERLEAVED、S16_LE、32000 Hz、period 1280×2
+（`audio_pcm.xml` 的 fm 配置），与媒体 `mm_normal`（48k）是两条独立流。
+
+**Linux 侧待验单变量（按嫌疑排序）**：① `DAC LRCLK Select=invert`；② `HP mix mode=0`；
+③ `Inter PA Config=303`；④ 补回 `HPR Pin Switch` widget。三者都可能与当前“嘟嘟嘟”有关
+（尤其 LRCLK 极性若与 DSP 出数时序错位一拍，会周期性错位），
+需在 Linux 上以正弦波复测逐项筛选，再与 pointer 日志实验互相印证。
