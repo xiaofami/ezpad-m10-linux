@@ -803,3 +803,22 @@ root，SD 卡 `mmc0` 启动、Xorg/Panfrost 加载；Linux 内经 `/dev/mmcblk3p
     `research/2026-12-22-modem-report/`。
   - 注意：每次重启后 `cpuidle state1` 禁用和 `kbcvb.ko` 加载尚未持久化；不要在 CP
     已启动后再调一次 `verify`，否则 TrustOS 校验失败会冻结整机。
+
+## 28. 2026-12-23：扬声器修复验证、modem 诊断与项目暂时封存
+
+- **音频**：补丁 0022（DMA 步长恢复 + 强制 interleaved）在 #27 实机验证，扬声器
+  “嘟嘟嘟/破音”消失；耳机手动关闭 Speaker/Speaker1、打开 HeadPhone 可出声，自动
+  插拔检测尚未移植。详见 [`audio-dma-fix-2026-12-23.md`](audio-dma-fix-2026-12-23.md)。
+- **modem 诊断**（#30）：`flags=2` 单变量实验确认 CP 会改写 runnv、向 pmsys 发
+  `OPEN22`；pmsys 已回包但 CP 不取；AP 注入 `OPEN22` 后 CP 也不出队；60 秒内存哈希
+  不变、PMU/AON 睡眠计数不动，说明 CP 停在异常中而非睡眠。
+- **崩溃原因修正**：`0x8b421eca` 的数据中止是断言处理函数 `0x8b8fdaec` 打印断言时的
+  二次崩溃（`[0x8d188168]==0`，共享内存指针未初始化）；真正根因是更早的一条断言，
+  发生在共享内存初始化 `0x8b0da78e` 之前。cpcmdline 与 Android E0 金标准逐字一致，
+  按代码应走模式 0 的 `0x8b00e7b6` → `0x8b009110` → `0x8b0d4fa8` → `0x8b0da78e` 路径。
+- **未完成**：已准备通过 CP 内存补丁把断言文本写到 AP 可读页，但测试发现
+  `mfw.ko` 的 `MEMREMAP_WC` 写入未落盘，捕获实验尚未执行；旧 runnv 替换实验也可能
+  因此无效，恢复调试后需重做。
+- **封存**：modem 仍在 CP 早期初始化阶段，数据/SMS/AT/VoLTE 均未打通；项目暂时
+  封存，已写回 stock misc 并重启回 Android A 槽。完整记录见
+  [`modem-status-2026-12-23.md`](modem-status-2026-12-23.md)。

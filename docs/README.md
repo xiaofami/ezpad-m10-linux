@@ -17,6 +17,9 @@
 - [trusty-modem-2026-12-22.md](trusty-modem-2026-12-22.md)：
   Trusty 驱动移植与 `kernelbootcp` TA 逆向、AVB 校验/启动 pmsys 打通、modem 尚未
   回 SIPC OPEN 的当前状态与下一步排查（附 `research/2026-12-22-modem-report/`）。
+- [modem-status-2026-12-23.md](modem-status-2026-12-23.md)：
+  modem 调试收尾记录：CP 早期断言二次崩溃的定位、cpcmdline/启动模式核对、断言文本
+  捕获方案与未解决的 CP 内存写入问题；项目暂时封存，设备已切回 Android A 槽。
 - [charger-mode-2026-12-22.md](charger-mode-2026-12-22.md)：
   原厂 U-Boot 的 `androidboot.mode=charger` 启动标记、离线充电模式（systemd 生成器 +
   Python UI，15 s 熄屏 / 短按唤醒 / 长按 2 s 开机 / 拔线关机）、以及下沉到 initrd 静态 C
