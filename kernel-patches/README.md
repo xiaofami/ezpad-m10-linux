@@ -33,7 +33,8 @@ kernel-patches/
 │   ├── 0018-net-wireless-unisoc-sc23xx-send-only-rsn-wpa-ies-on-connect.patch  # 只发 RSN/WPA IE，过滤 0x7f 等导致 assert 的 IE，避免 AP 拒绝关联
 │   ├── 0019-arm64-dts-sprd-ezpad-m10-add-modem-pmsys-sipc-nodes.patch         # EZpad DT：modem/sipc/pmsys/Trusty 节点补充
 │   ├── 0020-remoteproc-sprd-modem-add-ums512-t618-mecp-support.patch         # sprd_modem：UMS512 匹配、MECPV1.0 加载、cpcmdline
-│   └── 0021-drivers-trusty-add-trusty-driver-stack.patch                     # Linux 7.1 适配的 Trusty 驱动栈（TIPC/virtio/IRQ/log）
+│   ├── 0021-drivers-trusty-add-trusty-driver-stack.patch                     # Linux 7.1 适配的 Trusty 驱动栈（TIPC/virtio/IRQ/log）
+│   └── 0022-dma-sprd-honor-port-window-step-and-force-interleaved-audio.patch # 音频：恢复 DMA 步长语义（S16=4/S24=8）、非交错按样本宽、强制 interleaved
 ├── apply.sh
 └── README.md
 ```
@@ -89,7 +90,8 @@ Linux 构建机不需要这些。
 
 - 补丁前 `0001`–`0018` 已在干净基线 `464b3e7bf45bb300e190339977abba36c8078e1f`
   上按顺序严格 `git apply` 验证通过；`0019`–`0021` 已单独对基线对应文件
-  `git apply --check` 通过，并已编入 `#25` 内核实机启动。
+  `git apply --check` 通过，并已编入 `#25` 内核实机启动；`0022` 已编入 `#27` 并在
+  EZpad M10 上实机验证扬声器恢复正常（DMA 步长 = 帧宽）。
 - 最终测试镜像内核 `#17`（`7.1.0-rc1-sprd-ums512+ #17`，2026-12-21 23:20:32）：
   - `Image`: `13b1984f4dc29396a6aa48a035ddf5f2772c006a9c50df3274337efb4d4c6351`
   - DTB: `caae31373cdd555af5509d376742eabc6e6ce0df593e534989b7360cc264db1f`

@@ -1,0 +1,67 @@
+diff --git a/drivers/dma/sprd-dma.c b/drivers/dma/sprd-dma.c
+index fdc33bdb0..0363e5831 100644
+--- a/drivers/dma/sprd-dma.c
++++ b/drivers/dma/sprd-dma.c
+@@ -772,7 +772,16 @@ static int sprd_dma_fill_desc(struct dma_chan *chan,
+ 	phys_addr_t llist_ptr;
+ 
+ 	if (dir == DMA_MEM_TO_DEV) {
+-		src_step = sprd_dma_get_step(slave_cfg->src_addr_width);
++		/*
++		 * The vendor slave_sg path carries the transfer stride in
++		 * slave_cfg->step; the audio pcm driver now expresses the
++		 * same value as src_port_window_size. Honor it when set:
++		 * interleaved audio needs a frame-sized stride, which the
++		 * address width alone cannot describe.
++		 */
++		src_step = slave_cfg->src_port_window_size ?
++			slave_cfg->src_port_window_size :
++			sprd_dma_get_step(slave_cfg->src_addr_width);
+ 		if (src_step < 0) {
+ 			dev_err(sdev->dma_dev.dev, "invalid source step\n");
+ 			return src_step;
+@@ -788,7 +797,9 @@ static int sprd_dma_fill_desc(struct dma_chan *chan,
+ 		else
+ 			dst_step = SPRD_DMA_NONE_STEP;
+ 	} else {
+-		dst_step = sprd_dma_get_step(slave_cfg->dst_addr_width);
++		dst_step = slave_cfg->dst_port_window_size ?
++			slave_cfg->dst_port_window_size :
++			sprd_dma_get_step(slave_cfg->dst_addr_width);
+ 		if (dst_step < 0) {
+ 			dev_err(sdev->dma_dev.dev, "invalid destination step\n");
+ 			return dst_step;
+diff --git a/sound/soc/sprd/vendor/sprd-dmaengine-pcm.c b/sound/soc/sprd/vendor/sprd-dmaengine-pcm.c
+index 2bce85075..c96ca73d6 100755
+--- a/sound/soc/sprd/vendor/sprd-dmaengine-pcm.c
++++ b/sound/soc/sprd/vendor/sprd-dmaengine-pcm.c
+@@ -157,8 +157,13 @@ struct dma_chan_index_name {
+ 			       SNDRV_PCM_FMTBIT_S32_LE)
+ 
+ static const struct snd_pcm_hardware sprd_pcm_hardware_v1 = {
++	/*
++	 * Interleaved only, like the vendor HAL: the DMA step config
++	 * and the per-channel linklist layout are built around
++	 * frame-strided transfers, and SPA picking non-interleaved
++	 * here produced garbled audio.
++	 */
+ 	.info = SPRD_SNDRV_PCM_INFO_COMMON |
+-		SNDRV_PCM_INFO_NONINTERLEAVED |
+ 		SNDRV_PCM_INFO_NO_PERIOD_WAKEUP,
+ 	.formats = SPRD_SNDRV_PCM_FMTBIT,
+ 	/* 16bits, stereo-2-channels */
+@@ -835,8 +840,13 @@ static int sprd_pcm_dma_step_config(struct sprd_pcm_dma_params *dma_data,
+ 		       desc->datawidth);
+ 	} else {
+ 		sp_asoc_pr_dbg("Non-interleaved Access\n");
++		/*
++		 * Per-channel streams advance one sample per transfer, so
++		 * the stride is the sample width. The vendor hardcoded
++		 * 2 bytes here, which is only right for S16; S24 needs 4.
++		 */
+ 		step = (dma_data->use_mcdt == 1) ?
+-			DMA_SLAVE_BUSWIDTH_4_BYTES : DMA_SLAVE_BUSWIDTH_2_BYTES;
++			DMA_SLAVE_BUSWIDTH_4_BYTES : desc->datawidth;
+ 		desc->src_step = playback ? step : 0;
+ 		desc->des_step = playback ? 0 : step;
+ 		sp_asoc_pr_info("desc->src_step=%d, dest_step=%d\n",

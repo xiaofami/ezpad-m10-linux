@@ -12,6 +12,8 @@
   扬声器 mixer 路由修复、音量键、关机自动开机、传感器/相机/基带/FM 现状。
 - [bt-remote-backlight-2026-12-22.md](bt-remote-backlight-2026-12-22.md)：
   蓝牙遥控器 `Télécommande`（BLE HID）可用、`CONFIG_UHID=y`、背光 1800 持久化。
+- [audio-dma-fix-2026-12-23.md](audio-dma-fix-2026-12-23.md)：
+  扬声器“嘟嘟嘟”根因（DMA 步长）与 0022 修复、#27 实机验证；耳机手动路由与自动检测待办。
 - [trusty-modem-2026-12-22.md](trusty-modem-2026-12-22.md)：
   Trusty 驱动移植与 `kernelbootcp` TA 逆向、AVB 校验/启动 pmsys 打通、modem 尚未
   回 SIPC OPEN 的当前状态与下一步排查（附 `research/2026-12-22-modem-report/`）。

@@ -1,5 +1,5 @@
 diff --git a/drivers/remoteproc/sprd_modem.c b/drivers/remoteproc/sprd_modem.c
-index 55689adf2..563ec0f5c 100644
+index 55689adf2..3d9a0ebcd 100644
 --- a/drivers/remoteproc/sprd_modem.c
 +++ b/drivers/remoteproc/sprd_modem.c
 @@ -39,11 +39,27 @@ struct sprd_modem_info {
@@ -66,7 +66,7 @@ index 55689adf2..563ec0f5c 100644
  		return -EINVAL;
  	}
  
-@@ -113,27 +129,185 @@ static int sprd_modem_load_region(struct sprd_modem *m,
+@@ -113,27 +129,187 @@ static int sprd_modem_load_region(struct sprd_modem *m,
  	return 0;
  }
  
@@ -113,8 +113,10 @@ index 55689adf2..563ec0f5c 100644
 +			break;
 +		p++;
 +	}
-+	if (!*p || strncmp(p, "modem=", 6))
++	if (!*p || strncmp(p, "modem=", 6)) {
++		dev_info(m->dev, "MECP cpcmdline: no modem= token in bootargs\n");
 +		return;
++	}
 +
 +	/* skip the modem=<mode> token itself, keep what follows it */
 +	p += 6;
@@ -138,7 +140,7 @@ index 55689adf2..563ec0f5c 100644
 +			((char *)dst)[i] = ' ';
 +	}
 +
-+	dev_dbg(m->dev, "MECP cpcmdline: %s\n", (char *)dst);
++	dev_info(m->dev, "MECP cpcmdline (%zu): %s\n", n, (char *)dst);
 +}
 +
 +static int sprd_modem_load_mecp(struct sprd_modem *m,
@@ -259,7 +261,7 @@ index 55689adf2..563ec0f5c 100644
  
  	for (i = 0; i < ARRAY_SIZE(hdr->region_info); i++) {
  		rhdr = &hdr->region_info[i];
-@@ -145,7 +319,10 @@ static int sprd_modem_load(struct rproc *rproc, const struct firmware *fw)
+@@ -145,7 +321,10 @@ static int sprd_modem_load(struct rproc *rproc, const struct firmware *fw)
  
  		for (rdef = sprd_modem_region_defs; rdef->name; rdef++) {
  			if (!strncmp(rhdr->name, rdef->name, sizeof(rhdr->name))) {
@@ -271,7 +273,7 @@ index 55689adf2..563ec0f5c 100644
  				if (ret < 0)
  					goto out;
  			}
-@@ -167,10 +344,18 @@ static int sprd_modem_start(struct rproc *rproc)
+@@ -167,10 +346,18 @@ static int sprd_modem_start(struct rproc *rproc)
  	if (ret < 0)
  		goto err_pm_disable;
  
@@ -290,7 +292,7 @@ index 55689adf2..563ec0f5c 100644
  	/* start processor */
  	regmap_clear_bits(m->aon_apb_regs, m->info->corereset_reg,
  			  m->info->corereset_mask);
-@@ -275,6 +460,9 @@ static int sprd_modem_probe(struct platform_device *pdev)
+@@ -275,6 +462,9 @@ static int sprd_modem_probe(struct platform_device *pdev)
  		return PTR_ERR(m->aon_apb_regs);
  	}
  
@@ -300,7 +302,7 @@ index 55689adf2..563ec0f5c 100644
  	m->reset = devm_reset_control_get(dev, NULL);
  	if (IS_ERR(m->reset)) {
  		dev_err(m->dev, "failed to get modem reset\n");
-@@ -306,8 +494,14 @@ static const struct sprd_modem_info ums9230_modem_info = {
+@@ -306,8 +496,14 @@ static const struct sprd_modem_info ums9230_modem_info = {
  	.corereset_mask = BIT(10),
  };
  
